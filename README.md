@@ -15,7 +15,7 @@ Manan Aggarwal's website. Plain files, served by GitHub Pages: no build on the s
 | change the controls of the story | `src/controls.js`, then `build.sh` |
 | add an object to a tile | pictures in `assets/img/things/`, made with three.js |
 | change the 3D scene | `src/journey.js`, then run `build.sh` (needs esbuild and three.js 0.187.0) |
-| change the beads on the recruiter page | `src/angle.js` (each picture is a small drawing in `PICTURES`), then `build.sh` |
+| change a 3D model on the recruiter page | `src/models.js` (one function per project), camera and scrolling in `src/table.js`, then `build.sh` |
 | change text sizes everywhere | `--t1`, `--t2`, `--t3` at the top of `assets/css/site.css` |
 
 After a change in `data/services.js`, copy the same words into the section `id="services"` in `index.html`. Visitors without JavaScript read that copy.

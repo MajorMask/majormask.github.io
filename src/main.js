@@ -1,7 +1,7 @@
 import { start } from './journey.js';
 import { effects } from './effects.js';
 import { controls } from './controls.js';
-import { angle } from './angle.js';
+import { table } from './table.js';
 
 const root = document.documentElement;
 const journey = document.querySelector('.journey');
@@ -77,4 +77,4 @@ if (list && Array.isArray(window.SERVICES) && window.SERVICES.length) {
 }
 
 effects(calm.matches || simple);
-if (!simple) angle(calm.matches);
+if (!simple) table(calm.matches);
