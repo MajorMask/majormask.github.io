@@ -12,6 +12,8 @@ Manan Aggarwal's website. Plain files, served by GitHub Pages: no build on the s
 | add a tile, or a video when it is out | `more.html` (and the section "videos" in `index.html`): copy one `<li class="tile">` |
 | change colours or the simple view | `assets/css/site.css`, top and bottom |
 | change the small effects | `src/effects.js`, then `build.sh` |
+| change the controls of the story | `src/controls.js`, then `build.sh` |
+| add an object to a tile | pictures in `assets/img/things/`, made with three.js |
 | change the 3D scene | `src/journey.js`, then run `build.sh` (needs esbuild and three.js 0.187.0) |
 
 After a change in `data/services.js`, copy the same words into the section `id="services"` in `index.html`. Visitors without JavaScript read that copy.

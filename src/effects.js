@@ -39,7 +39,7 @@ export function effects(off) {
     el.classList.add('rise'); io.observe(el);
   });
 
-  tiltPictures(); rulerEdge();
+  tiltPictures(); rulerEdge(); tiles();
 
   // things that follow the scroll: the big quote and the ruler on the experience page
   const quote = document.querySelector('[data-scrub]'), parts = quote ? words(quote) : [];
@@ -69,6 +69,58 @@ function tiltPictures() {
       pic.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 7}deg) rotateY(${(x - 0.5) * 9}deg)`;
     });
     pic.addEventListener('pointerleave', () => { pic.classList.remove('near'); pic.style.transform = ''; });
+  });
+}
+
+// Tiles are thick blocks on springs. The one under the mouse rises and leans to it, its neighbours give way, a press pushes it in.
+function tiles() {
+  document.querySelectorAll('.bento').forEach((shelf) => {
+    const all = [...shelf.querySelectorAll('.tile')].map((li) => ({ li, a: li.firstElementChild, v: [0, 0, 0], s: [0, 0, 0], to: [0, 0, 0], down: false }));
+    shelf.classList.add('springy');
+    let frame = 0, before = 0, over = null;
+    const move = (time) => {
+      let dt = Math.min(0.032, before ? (time - before) / 1000 : 0.016), still = true; before = time; frame = 0;
+      for (const t of all) {
+        for (let half = 0; half < 2; half++) for (let i = 0; i < 3; i++) {
+          const want = i === 2 && t.down ? -26 : t.to[i], pull = t.down ? 900 : 230, brake = t.down ? 40 : 13;
+          t.v[i] += ((want - t.s[i]) * pull - t.v[i] * brake) * dt / 2; t.s[i] += t.v[i] * dt / 2;
+          if (Math.abs(want - t.s[i]) > 0.03 || Math.abs(t.v[i]) > 0.3) still = false;
+        }
+        const [rx, ry, z] = t.s, rest = Math.abs(rx) + Math.abs(ry) + Math.abs(z) < 0.08;
+        t.a.style.transform = rest ? '' : `translateZ(${z.toFixed(2)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        t.li.style.setProperty('--lift', Math.max(-0.5, z / 60).toFixed(3));
+      }
+      if (still) before = 0; else frame = requestAnimationFrame(move);
+    };
+    const ask = () => { frame ||= requestAnimationFrame(move); };
+    const point = (hit, x, y) => {
+      if (hit !== over) { over?.li.classList.remove('near'); hit?.li.classList.add('near'); over = hit; }
+      const h = hit?.li.getBoundingClientRect();
+      for (const t of all) {
+        if (!hit) { t.to = [0, 0, 0]; continue; }
+        const r = t.li.getBoundingClientRect();
+        if (t === hit) {
+          const px = Math.min(1, Math.max(0, (x - r.left) / r.width)), py = Math.min(1, Math.max(0, (y - r.top) / r.height)), wide = Math.min(1, 300 / r.width), high = Math.min(1, 260 / r.height);
+          t.to = [(0.5 - py) * 30 * high, (px - 0.5) * 34 * wide, 60]; t.li.style.setProperty('--x', `${px * 100}%`); t.li.style.setProperty('--y', `${py * 100}%`);
+        } else {                                              // neighbours lean away, less the further they are
+          const dx = (r.left + r.width / 2 - h.left - h.width / 2) / 300, dy = (r.top + r.height / 2 - h.top - h.height / 2) / 260, far = Math.hypot(dx, dy) || 1, k = Math.max(0, 1 - far / 2.6);
+          t.to = [-dy / far * 9 * k, dx / far * 9 * k, -34 * k];
+        }
+      }
+      ask();
+    };
+    const of = (e) => all.find((t) => t.li === e.target.closest?.('.tile')) || null;
+    shelf.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') point(of(e), e.clientX, e.clientY); });
+    shelf.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') point(null); });
+    shelf.addEventListener('pointerdown', (e) => {
+      const t = of(e); if (!t || e.button) return; point(t, e.clientX, e.clientY); t.down = true; ask();
+      const r = t.li.getBoundingClientRect(), ring = document.createElement('i'); ring.className = 'ring';
+      ring.style.left = `${e.clientX - r.left}px`; ring.style.top = `${e.clientY - r.top}px`; const hold = document.createElement('i'); hold.className = 'rings'; hold.append(ring); t.a.append(hold); setTimeout(() => hold.remove(), 700);
+    });
+    const up = (e) => { let was = false; all.forEach((t) => { was ||= t.down; t.down = false; }); if (was) { if (e.pointerType !== 'mouse') point(null); ask(); } };
+    addEventListener('pointerup', up); addEventListener('pointercancel', up); addEventListener('dragend', up); addEventListener('pageshow', () => { all.forEach((t) => { t.down = false; }); point(null); });
+    shelf.addEventListener('focusin', (e) => { const t = of(e); if (t && t.a.matches(':focus-visible')) { const r = t.li.getBoundingClientRect(); point(t, r.left + r.width * 0.72, r.top + r.height * 0.3); } });
+    shelf.addEventListener('focusout', () => point(null));
   });
 }
 

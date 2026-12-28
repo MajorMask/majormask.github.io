@@ -1,7 +1,7 @@
-// The folding rule and the adoption curve. Everything is moved by the scroll position; nothing runs on its own.
+// The folding rule and the adoption curve. One number, the place in the story, moves everything. Scrolling, the slider, dragging and clicking all change that number.
 import {
   WebGLRenderer, Scene, Color, PerspectiveCamera, HemisphereLight, DirectionalLight, MeshStandardMaterial, MeshLambertMaterial,
-  Mesh, Group, Shape, ExtrudeGeometry, CylinderGeometry, LatheGeometry, BoxGeometry, InstancedMesh, Object3D, CanvasTexture,
+  Mesh, Group, Shape, ExtrudeGeometry, CylinderGeometry, LatheGeometry, BoxGeometry, InstancedMesh, Object3D, Raycaster, CanvasTexture,
   SRGBColorSpace, Vector2, Vector3, PCFShadowMap, BufferAttribute, MeshPhysicalMaterial, PMREMGenerator, ShadowMaterial, PlaneGeometry,
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -98,12 +98,12 @@ export function start(canvas, stage, panels, tags) {
     .map(([x, y]) => new Vector2(x, y)), small ? 11 : 18);
   const spots = [];
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (const [n, a, b, shift] of groups) {
+  for (const [q, [n, a, b, shift]] of groups.entries()) {
     const rows = n < 10 ? 2 : n < 30 ? 4 : 6, cols = Math.ceil(n / rows);
     for (let i = 0; i < n; i++) {
       const c = Math.floor(i / rows), r = i % rows;
       const x = a + (b - a) * ((c + 0.5 + (rnd() - 0.5) * 0.45 + (r % 2) * 0.22) / (cols + 0.2));
-      spots.push({ x: x + shift, y: bell(x), z: -2.55 + (r + 0.5) / rows * 3.25 + (rnd() - 0.5) * 0.18 });
+      spots.push({ x: x + shift, y: bell(x), z: -2.55 + (r + 0.5) / rows * 3.25 + (rnd() - 0.5) * 0.18, group: q, jump: 0, big: 0 });
     }
   }
   const pegs = new InstancedMesh(peg, new MeshLambertMaterial(), spots.length);
@@ -179,7 +179,7 @@ export function start(canvas, stage, panels, tags) {
     ][i - 10];
   });
   // where the product stands at each panel
-  const ride = panels.map((p, i) => i <= 10 ? LEFT - 12.4 : [LEFT - 9, LEFT - 4.4, LEFT - 0.8, LEFT + 3.4, -1.2, 17][i - 11]);
+  const ride = panels.map((p, i) => i <= 10 ? LEFT - 12.4 : [LEFT - 9, LEFT - 4.4, LEFT - 0.8, LEFT + 3.4, -1.2, 19][i - 11]);
 
   // the closed rule goes where the first text leaves room: beside it on a wide screen, between text and button on a phone
   function fitHero() {
@@ -206,6 +206,21 @@ export function start(canvas, stage, panels, tags) {
   }
 
   const mix = (k, a, b, t) => { const v = (o) => Array.isArray(o[k]) ? o[k][narrow ? 1 : 0] : o[k]; return lerp(v(a), v(b), t); };
+
+  // figures that were touched jump; everything else only moves with the story
+  const JUMP = 900; let lively = 0, bought = 0, boxAt = null;
+  const poke = (k, wait = 0, big = 1) => { spots[k].jump = performance.now() + wait; spots[k].big = big; lively = Math.max(lively, spots[k].jump + JUMP); };
+  const cheer = (q) => spots.forEach((s, k) => { if (s.group === q) poke(k, (s.x - groups[q][1] - groups[q][3]) * 45, 0.8); });
+  const ray = new Raycaster(), aim = new Vector2();
+  // what lies under the mouse or finger
+  function pick(cx, cy, reach = 34) {
+    const r = canvas.getBoundingClientRect(), px = cx - r.left, py = cy - r.top;
+    if (product.visible && boxAt && Math.hypot(px - boxAt.x, py - boxAt.y) < Math.max(reach, boxAt.r)) return { kind: 'box' };
+    aim.set(px / W * 2 - 1, 1 - py / H * 2); ray.setFromCamera(aim, cam);
+    if (pegs.visible) { const h = ray.intersectObject(pegs)[0]; if (h) return { kind: 'buyer', k: h.instanceId, group: spots[h.instanceId].group, yes: spots[h.instanceId].yes > 0.5 }; }
+    const h = ray.intersectObjects(leaves)[0]; return h ? { kind: 'piece', i: leaves.indexOf(h.object) } : null;
+  }
+  const headOf = (k) => { const s = spots[k]; spot.set(s.x, s.y + 1.0, s.z).project(cam); return { x: (spot.x + 1) / 2 * W, y: (1 - spot.y) / 2 * H }; };
 
   const hint = stage.querySelector('.hint');
   function draw(u, hand = 0, turn = 0, nod = 0) {
@@ -238,9 +253,11 @@ export function start(canvas, stage, panels, tags) {
     product.visible = at > 9.4;
 
     // buyers behind the product have said yes
+    const clock = performance.now(); bought = 0;
     for (let k = 0; k < spots.length; k++) {
-      const s = spots[k], yes = smooth((px - s.x + 0.3) / 1.2), hop = Math.sin(yes * Math.PI) * 0.35;
-      dummy.position.set(s.x, s.y - 0.03 + hop, s.z); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(1.15); dummy.updateMatrix();
+      const s = spots[k], yes = smooth((px - s.x + 0.3) / 1.2), t = clamp((clock - s.jump) / JUMP), up = s.jump && t > 0 && t < 1 ? Math.abs(Math.sin(t * Math.PI * 2)) * (1 - t) * s.big : 0, hop = Math.sin(yes * Math.PI) * 0.35 + up * 1.5;
+      s.yes = yes; if (yes > 0.5) bought++;
+      dummy.position.set(s.x, s.y - 0.03 + hop, s.z); dummy.rotation.set(0, 0, up ? Math.sin(t * 19) * 0.35 * (1 - t) * s.big : 0); dummy.scale.set(1.15 - up * 0.2, 1.15 + up * 0.5, 1.15 - up * 0.2); dummy.updateMatrix();
       pegs.setMatrixAt(k, dummy.matrix); pegs.setColorAt(k, tint.copy(pale).lerp(won, yes));
     }
     pegs.instanceMatrix.needsUpdate = true; pegs.instanceColor.needsUpdate = true;
@@ -251,6 +268,8 @@ export function start(canvas, stage, panels, tags) {
     sun.target.position.set(x, y, 0); sun.position.set(x - 14, y + 30, 26);
     sc.left = -half; sc.right = half; sc.top = half; sc.bottom = -half; sc.near = 1; sc.far = 90; sc.updateProjectionMatrix();
     renderer.render(scene, cam);
+
+    if (product.visible) { spot.copy(product.position).project(cam); boxAt = { x: (spot.x + 1) / 2 * W, y: (1 - spot.y) / 2 * H, r: 0.95 * W / w }; }
 
     // the glass label hangs from the first joint while the rule is closed
     if (hint) {
@@ -265,8 +284,8 @@ export function start(canvas, stage, panels, tags) {
       const [tx, ty] = names[k]; spot.set(tx, ty, DEEP / 2).project(cam);
       const px = (spot.x + 1) / 2 * W, py = (1 - spot.y) / 2 * H, pad = narrow ? 34 : 70;
       const tight = narrow && W / w * GAP < 70;                // on a phone the gap is too narrow for its name
-      if (tight && k === 2) { t.style.opacity = 0; return; }
-      t.style.opacity = px > pad && px < W - pad && py < H - 30 ? 1 : 0;
+      if (tight && k === 2) { t.style.opacity = 0; t.style.visibility = 'hidden'; return; }
+      t.style.opacity = px > pad && px < W - pad && py < H - 110 ? 1 : 0; t.style.visibility = t.style.opacity === '1' ? 'visible' : 'hidden';
       t.style.transform = `translate(${(px - (tight && k === 1 ? 12 : 0)).toFixed(1)}px, ${py.toFixed(1)}px) translateX(-50%)`;
     });
   }
@@ -300,5 +319,5 @@ export function start(canvas, stage, panels, tags) {
   }
 
   size(); draw(0);
-  return { draw, size };
+  return { draw, size, pick, poke, cheer, headOf, busy: () => performance.now() < lively, bought: () => bought };
 }

@@ -1,5 +1,6 @@
 import { start } from './journey.js';
 import { effects } from './effects.js';
+import { controls } from './controls.js';
 
 const root = document.documentElement;
 const journey = document.querySelector('.journey');
@@ -22,7 +23,10 @@ async function run() {
   let world;
   try { world = start(canvas, stage, panels, document.querySelector('.tags')); } catch (e) { root.classList.remove('live'); canvas.remove(); return; }
 
-  const n = panels.length;
+  const n = panels.length, way = () => journey.offsetHeight - stage.clientHeight;
+  // every way of moving ends here: the page scrolls to that place, so all of them always agree
+  const go = (u) => scrollTo({ top: journey.offsetTop + Math.min(n - 1, Math.max(0, u)) / (n - 1) * way(), behavior: 'instant' });
+  let desk;
   let goal = 0, now = -1, frame = 0, before = 0, seen = true, active = -2, hand = 0, reach = 0, turn = 0, nod = 0, wantTurn = 0, wantNod = 0;
   const read = () => { const r = journey.getBoundingClientRect(); const way = r.height - stage.clientHeight; goal = way > 0 ? Math.min(1, Math.max(0, -r.top / way)) * (n - 1) : 0; };
   // text rests while its picture rests and is away while things move past it
@@ -41,8 +45,8 @@ async function run() {
     const soft = 1 - Math.exp(-passed * 5);
     turn += (wantTurn - turn) * soft; nod += (wantNod - nod) * soft;
     if (Math.abs(wantTurn - turn) < 0.003) turn = wantTurn; if (Math.abs(wantNod - nod) < 0.003) nod = wantNod;
-    world.draw(now, hand, turn, nod); show(now);
-    if ((now !== goal || hand !== reach || turn !== wantTurn || nod !== wantNod) && seen) frame = requestAnimationFrame(tick); else before = 0;
+    world.draw(now, hand, turn, nod); show(now); desk?.sync(now);
+    if ((world.busy() || now !== goal || hand !== reach || turn !== wantTurn || nod !== wantNod) && seen) frame = requestAnimationFrame(tick); else before = 0;
   };
   const ask = () => { if (!frame && seen) frame = requestAnimationFrame(tick); };
 
@@ -51,13 +55,14 @@ async function run() {
   if (matchMedia('(hover: hover)').matches) stage.addEventListener('pointermove', (e) => { if (now > 0.6) return; wantTurn = 1 - 2 * e.clientX / stage.clientWidth; wantNod = 2 * e.clientY / stage.clientHeight - 1; reach = Math.min(1, Math.max(0, e.clientX / stage.clientWidth * 1.4 - 0.4)); ask(); });
   new ResizeObserver(() => { world.size(); read(); now = goal; world.draw(now); show(now); }).observe(stage);
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; root.classList.toggle('past', !seen); if (seen) { read(); ask(); } }).observe(stage);
-  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); root.classList.remove('live'); canvas.remove(); });
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); root.classList.remove('live'); canvas.remove(); desk?.remove(); });
   calm.addEventListener('change', () => location.reload());
   // keyboard: a focused link brings its own panel into view
   panels.forEach((p, i) => p.addEventListener('focusin', () => {
-    if (i !== active) scrollTo({ top: journey.offsetTop + i / (n - 1) * (journey.offsetHeight - stage.clientHeight) });
+    if (i !== active) go(i);
   }));
   read(); show(goal); world.draw(goal); now = goal;
+  desk = controls({ stage, canvas, panels, world, go, ask, place: () => goal, tags: document.querySelector('.tags') }); desk.sync(now);
 }
 run();
 
