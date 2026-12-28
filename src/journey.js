@@ -75,7 +75,7 @@ export function start(canvas, stage, panels, tags) {
   /* ---------- the curve ---------- */
   const front = mat('#4B1825', 0.95), top = mat('#7C3444', 0.95);
   const slab = (a, b, shift) => {
-    const s = new Shape(), n = 72;
+    const s = new Shape(), n = 180;
     s.moveTo(a + shift, -60);
     for (let i = 0; i <= n; i++) { const x = lerp(a, b, i / n); s.lineTo(x + shift, bell(x)); }
     s.lineTo(b + shift, -60);
@@ -83,7 +83,7 @@ export function start(canvas, stage, panels, tags) {
     m.position.z = -DEEP / 2; m.receiveShadow = true;
     scene.add(m);
   };
-  slab(-34, -SIG, -GAP); slab(-SIG, 34, 0);
+  slab(-70, -SIG, -GAP); slab(-SIG, 80, 0);
 
   /* ---------- 200 buyers, in the true proportions ---------- */
   const groups = [[5, -3 * SIG, -2 * SIG, -GAP], [27, -2 * SIG, -SIG, -GAP], [68, -SIG, 0, 0], [68, 0, SIG, 0], [32, SIG, 3 * SIG, 0]];
@@ -137,7 +137,7 @@ export function start(canvas, stage, panels, tags) {
   };
 
   const spot = new Vector3();
-  const names = [[-2.45 * SIG - GAP, -2.4], [-1.45 * SIG - GAP, 1.2], [LEFT + GAP / 2, 1.8], [-0.5 * SIG, 5.4], [0.62 * SIG, 4.3], [2 * SIG, -0.9]];
+  const names = [[-2.45 * SIG - GAP, -2.4], [-1.45 * SIG - GAP, 1.2], [LEFT + GAP / 2, 3.1], [-0.5 * SIG, 5.4], [0.62 * SIG, 4.3], [2 * SIG, -0.9]];
   const joints = Array.from({ length: N + 1 }, () => ({ x: 0, y: 0, a: 0 }));
   function poseRule(open, down, heroTilt, high) {
     let a = 0, x = lerp(sky.x, lay.joints[0][0], down), y = lerp(high, lay.joints[0][1] + R + 0.06, down);
@@ -230,9 +230,9 @@ export function start(canvas, stage, panels, tags) {
     tags.style.opacity = see; tags.style.visibility = see ? 'visible' : 'hidden';
     if (see) [...tags.children].forEach((t, k) => {
       const [tx, ty] = names[k]; spot.set(tx, ty, DEEP / 2).project(cam);
-      const px = (spot.x + 1) / 2 * W, pad = narrow ? 34 : 70;
-      t.style.opacity = px > pad && px < W - pad ? 1 : 0;
-      t.style.transform = `translate(${((spot.x + 1) / 2 * W).toFixed(1)}px, ${((1 - spot.y) / 2 * H).toFixed(1)}px) translateX(-50%)`;
+      const px = (spot.x + 1) / 2 * W, py = (1 - spot.y) / 2 * H, pad = narrow ? 34 : 70;
+      t.style.opacity = px > pad && px < W - pad && py < H - 30 ? 1 : 0;
+      t.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) translateX(-50%)`;
     });
   }
 
@@ -265,5 +265,5 @@ export function start(canvas, stage, panels, tags) {
   }
 
   size(); draw(0);
-  return { draw, size, info: () => renderer.info.render, canvas };
+  return { draw, size };
 }

@@ -50,7 +50,6 @@ async function run() {
     if (i !== active) scrollTo({ top: journey.offsetTop + i / (n - 1) * (journey.offsetHeight - stage.clientHeight) });
   }));
   read(); show(goal); world.draw(goal); now = goal;
-  window.__journey = { go: (u) => { now = goal = u; world.draw(u); show(u); }, info: world.info, canvas };
 }
 run();
 
@@ -59,6 +58,6 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const list = document.querySelector('#services');
 if (list && Array.isArray(window.SERVICES) && window.SERVICES.length) {
   list.innerHTML = window.SERVICES.map((s) => `<article class="service"><h3>${esc(s.title)}</h3><p class="for">${esc(s.forWhom)}</p><ul class="asks">${
-    s.questions.map((q) => `<li><h4>${esc(q.ask)}</h4><p>${esc(q.answer)}</p><p class="uses"><span class="sr">Draws on: </span>${q.leaves.map((l) => `<b>${esc(l)}</b>`).join('<span class="sr">, </span>')}</p></li>`).join('')
+    s.questions.map((q) => `<li><h4>${esc(q.ask)}</h4><p>${esc(q.answer)}</p><p class="from">From the rule:</p><p class="uses">${q.leaves.map((l) => `<b>${esc(l)}</b>`).join('<span class="sr">, </span>')}</p></li>`).join('')
   }</ul></article>`).join('');
 }
