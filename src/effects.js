@@ -39,6 +39,8 @@ export function effects(off) {
     el.classList.add('rise'); io.observe(el);
   });
 
+  tiltPictures(); rulerEdge();
+
   // things that follow the scroll: the big quote and the ruler on the experience page
   const quote = document.querySelector('[data-scrub]'), parts = quote ? words(quote) : [];
   const ruler = document.querySelector('.ruler i'), list = document.querySelector('.years');
@@ -54,6 +56,50 @@ export function effects(off) {
   };
   addEventListener('scroll', () => { frame ||= requestAnimationFrame(run); }, { passive: true });
   addEventListener('resize', run); run();
+}
+
+// pictures lean towards the mouse, light follows it
+function tiltPictures() {
+  if (!matchMedia('(hover: hover)').matches) return;
+  document.querySelectorAll('.asks img').forEach((img) => {
+    const pic = document.createElement('span'); pic.className = 'pic'; img.replaceWith(pic); pic.append(img);
+    pic.addEventListener('pointermove', (e) => {
+      const r = pic.parentNode.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / pic.offsetHeight;
+      pic.classList.add('near'); pic.style.setProperty('--x', `${x * 100}%`); pic.style.setProperty('--y', `${y * 100}%`);
+      pic.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 7}deg) rotateY(${(x - 0.5) * 9}deg)`;
+    });
+    pic.addEventListener('pointerleave', () => { pic.classList.remove('near'); pic.style.transform = ''; });
+  });
+}
+
+// the ruler edge: marks grow near the mouse and the place is read off in centimetres
+function rulerEdge() {
+  const box = document.querySelector('.ticks'); if (!box) return;
+  const c = document.createElement('canvas'), q = c.getContext('2d'); if (!q) return;
+  box.append(c); box.classList.add('alive');
+  const css = getComputedStyle(document.documentElement), cream = css.getPropertyValue('--cream'), brass = css.getPropertyValue('--brass');
+  let W = 0, H = 0, at = 0, want = 0, power = 0, on = 0, frame = 0;
+  const paint = () => {
+    frame = 0; at += (want - at) * 0.25; power += (on - power) * 0.14;
+    if (Math.abs(want - at) < 0.2) at = want; if (Math.abs(on - power) < 0.01) power = on;
+    q.clearRect(0, 0, W, H);
+    for (let k = 0, x = 0.5; x < W; k++, x += 12) {
+      const big = k % 10 === 0, half = k % 5 === 0, d = (x - at) / 90, lift = Math.exp(-d * d) * power;
+      q.fillStyle = cream; q.globalAlpha = big ? 1 : 0.55 + 0.45 * lift;
+      q.fillRect(x, 0, big ? 1.5 : 1, H * ((big ? 0.42 : half ? 0.3 : 0.2) + 0.3 * lift));
+    }
+    if (power > 0.01) {
+      q.globalAlpha = power; q.fillStyle = brass; q.fillRect(at, 0, 1.5, H);
+      q.font = '500 15px "Host Grotesk"'; q.textAlign = at > W - 90 ? 'right' : 'left';
+      q.fillText(`${(at / 120).toFixed(1)} cm`, at + (at > W - 90 ? -10 : 10), H - 10);
+    }
+    q.globalAlpha = 1;
+    if (at !== want || power !== on) ask();
+  };
+  const ask = () => { frame ||= requestAnimationFrame(paint); };
+  new ResizeObserver(() => { const s = Math.min(2, devicePixelRatio || 1); W = box.clientWidth; H = box.clientHeight; c.width = W * s; c.height = H * s; q.setTransform(s, 0, 0, s, 0, 0); ask(); }).observe(box);
+  box.addEventListener('pointermove', (e) => { want = e.clientX; if (!on && power < 0.05) at = want; on = 1; ask(); });
+  box.addEventListener('pointerleave', () => { on = 0; ask(); });
 }
 
 // Experience page: show one kind of work at a time

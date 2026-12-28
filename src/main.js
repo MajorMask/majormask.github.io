@@ -50,7 +50,7 @@ async function run() {
   // the closed rule turns with the mouse and opens a little when it comes near
   if (matchMedia('(hover: hover)').matches) stage.addEventListener('pointermove', (e) => { if (now > 0.6) return; wantTurn = 1 - 2 * e.clientX / stage.clientWidth; wantNod = 2 * e.clientY / stage.clientHeight - 1; reach = Math.min(1, Math.max(0, e.clientX / stage.clientWidth * 1.4 - 0.4)); ask(); });
   new ResizeObserver(() => { world.size(); read(); now = goal; world.draw(now); show(now); }).observe(stage);
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { read(); ask(); } }).observe(stage);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; root.classList.toggle('past', !seen); if (seen) { read(); ask(); } }).observe(stage);
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); root.classList.remove('live'); canvas.remove(); });
   calm.addEventListener('change', () => location.reload());
   // keyboard: a focused link brings its own panel into view

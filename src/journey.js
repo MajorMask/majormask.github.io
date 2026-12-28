@@ -6,7 +6,7 @@ import {
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-const SKY = '#EFF0F2', PAINT = '#FF5310', PRINT = '#000000', TIP = '#17191C', ACCENT = '#FF5310', PALE = '#C6CCD3';
+const SKY = '#EEF0EC', PAINT = '#234E40', PRINT = '#F3EAD8', TIP = '#C9A46A', ACCENT = '#2F6A56', PALE = '#C9CEC8';
 const WORDS = ['Manan Aggarwal', 'Writing', 'Data', 'Radio', 'Hackathons', 'Machine vision', 'Carbon', 'Four countries', 'Case studies', ''];
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -59,7 +59,7 @@ export function start(canvas, stage, panels, tags) {
   const texture = printLeaves(small ? 1024 : 2048);
   texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const face = new MeshPhysicalMaterial({ map: texture, roughness: 0.42, clearcoat: 0.45, clearcoatRoughness: 0.18 });
-  const edges = [mat('#F6DEC6', 0.7), mat('#E8480C', 0.55)];   // bare birch and paint, so the closed rule shows its layers
+  const edges = [mat('#F6DEC6', 0.7), mat('#1A3D32', 0.55)];   // bare birch and paint, so the closed rule shows its layers
   const leaves = [];
   const rule = new Group();
   for (let i = 0; i < N; i++) {
@@ -73,14 +73,14 @@ export function start(canvas, stage, panels, tags) {
     m.castShadow = m.receiveShadow = true;
     leaves.push(m); rule.add(m);
   }
-  const steel = new MeshStandardMaterial({ color: '#BFC4CA', roughness: 0.3, metalness: 0.8, envMap: scene.environment, envMapIntensity: 0.9 });
+  const steel = new MeshStandardMaterial({ color: '#C2A06A', roughness: 0.3, metalness: 0.8, envMap: scene.environment, envMapIntensity: 0.9 });
   const rivets = new InstancedMesh(new CylinderGeometry(0.15, 0.17, 0.05, 20).rotateX(Math.PI / 2), steel, N - 1);
   rivets.castShadow = true; rivets.frustumCulled = false;
   rule.add(rivets);
   scene.add(rule);
 
   /* ---------- the curve ---------- */
-  const front = mat('#C9CED5', 0.95), top = mat('#E6E9EC', 0.9);
+  const front = mat('#C9CEC9', 0.95), top = mat('#E6E8E4', 0.9);
   const slab = (a, b, shift) => {
     const s = new Shape(), n = 180;
     s.moveTo(a + shift, -60);
@@ -113,8 +113,8 @@ export function start(canvas, stage, panels, tags) {
 
   /* ---------- the product ---------- */
   const product = new Group();
-  const box = new Mesh(new BoxGeometry(1.15, 1.15, 1.15), mat('#1B1D20', 0.4));
-  const band = new Mesh(new BoxGeometry(1.17, 0.24, 1.17), mat(ACCENT, 0.45));
+  const box = new Mesh(new BoxGeometry(1.15, 1.15, 1.15), mat('#22302A', 0.4));
+  const band = new Mesh(new BoxGeometry(1.17, 0.24, 1.17), mat('#C9A46A', 0.45));
   box.castShadow = band.castShadow = true;
   product.add(box, band); scene.add(product);
 
@@ -186,12 +186,13 @@ export function start(canvas, stage, panels, tags) {
     const box = stage.getBoundingClientRect(), hero = panels[0], r = document.createRange();
     const area = (el) => { r.selectNodeContents(el); const q = r.getBoundingClientRect(); return { right: q.right - box.left, top: q.top - box.top, bottom: q.bottom - box.top }; };
     const say = area(hero.querySelector('.say')), head = area(hero.querySelector('h1')), button = hero.querySelector('.button').getBoundingClientRect();
-    const bar = stage.querySelector('.bar').getBoundingClientRect().bottom - box.top, side = parseFloat(getComputedStyle(hero).insetInlineStart) || 20;
+    const bar = document.querySelector('.bar').getBoundingClientRect().bottom - box.top, side = parseFloat(getComputedStyle(hero).insetInlineStart) || 20;
     const free = narrow ? { l: side, r: W - side, t: say.bottom + 14, b: button.top - box.top - 14 }
       : { l: Math.max(say.right, head.right) + W * 0.035, r: W - side * 0.8, t: bar + 8, b: H - 24 };
     const wide = Math.max(90, Math.min(free.r - free.l, (free.b - free.t) * 1.45, Math.max(860, W * 0.44)));
     const w = 4.1 * W / wide, high = wide / 1.8;
     const cx = (free.l + free.r) / 2, cy = (free.t + free.b) / 2;
+    stage.style.setProperty('--drop', `${Math.round(wide * 0.31)}px`);
     Object.assign(keys[0], { fit: true, w, sx: (cx + 0.09 * wide) / W, sy: (cy + 0.12 * high) / H });
   }
 
@@ -206,6 +207,7 @@ export function start(canvas, stage, panels, tags) {
 
   const mix = (k, a, b, t) => { const v = (o) => Array.isArray(o[k]) ? o[k][narrow ? 1 : 0] : o[k]; return lerp(v(a), v(b), t); };
 
+  const hint = stage.querySelector('.hint');
   function draw(u, hand = 0, turn = 0, nod = 0) {
     const last = panels.length - 1; u = clamp(u || 0, 0, last);
     const i = Math.min(last - 1, Math.floor(u)), f = smooth((u - i - 0.2) / 0.6), a = keys[i], b = keys[i + 1];
@@ -249,6 +251,12 @@ export function start(canvas, stage, panels, tags) {
     sun.target.position.set(x, y, 0); sun.position.set(x - 14, y + 30, 26);
     sc.left = -half; sc.right = half; sc.top = half; sc.bottom = -half; sc.near = 1; sc.far = 90; sc.updateProjectionMatrix();
     renderer.render(scene, cam);
+
+    // the glass label hangs from the first joint while the rule is closed
+    if (hint) {
+      hint.style.opacity = narrow ? 0 : clamp(1 - at * 5);
+      if (!narrow && at < 0.2) { spot.set(joints[1].x, joints[1].y, RULE_Z + THK).project(cam); hint.style.transform = `translate(${((spot.x + 1) / 2 * W).toFixed(1)}px, ${((1 - spot.y) / 2 * H).toFixed(1)}px)`; }
+    }
 
     // names of the groups: real text, laid over the front of the curve
     const see = smooth((at - 9.6) / 0.4);
