@@ -15,4 +15,4 @@ Manan Aggarwal's website. Plain files, served by GitHub Pages: no build on the s
 
 After a change in `data/services.js`, copy the same words into the section `id="services"` in `index.html`. Visitors without JavaScript read that copy.
 
-Licences: Radio Canada Big (SIL Open Font License), three.js (MIT), all in `licenses/`.
+Licences: Host Grotesk (SIL Open Font License), three.js (MIT), all in `licenses/`.

@@ -38,7 +38,6 @@ export function effects(off) {
     words(el).forEach((w, i) => { w.style.transitionDelay = `${Math.min(i * 40, 480)}ms`; });
     el.classList.add('rise'); io.observe(el);
   });
-  document.querySelectorAll('.uses').forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('folded'); io.observe(el); } });
 
   // things that follow the scroll: the big quote and the ruler on the experience page
   const quote = document.querySelector('[data-scrub]'), parts = quote ? words(quote) : [];

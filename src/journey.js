@@ -2,10 +2,11 @@
 import {
   WebGLRenderer, Scene, Color, PerspectiveCamera, HemisphereLight, DirectionalLight, MeshStandardMaterial, MeshLambertMaterial,
   Mesh, Group, Shape, ExtrudeGeometry, CylinderGeometry, LatheGeometry, BoxGeometry, InstancedMesh, Object3D, CanvasTexture,
-  SRGBColorSpace, Vector2, Vector3, PCFShadowMap, BufferAttribute,
+  SRGBColorSpace, Vector2, Vector3, PCFShadowMap, BufferAttribute, MeshPhysicalMaterial, PMREMGenerator, ShadowMaterial, PlaneGeometry,
 } from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-const SKY = '#E1E7E5', INK = '#0E2A33', YELLOW = '#F5B71B', RED = '#D5402A', PALE = '#C3D8D6';
+const SKY = '#EFF0F2', PAINT = '#FF5310', PRINT = '#000000', TIP = '#17191C', ACCENT = '#FF5310', PALE = '#C6CCD3';
 const WORDS = ['Manan Aggarwal', 'Writing', 'Data', 'Radio', 'Hackathons', 'Machine vision', 'Carbon', 'Four countries', 'Case studies', ''];
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -35,12 +36,17 @@ export function start(canvas, stage, panels, tags) {
   scene.background = new Color(SKY);
   const cam = new PerspectiveCamera(26, 1, 1, 400);
 
-  scene.add(new HemisphereLight('#ffffff', '#9fb0b2', 2.0));
-  const sun = new DirectionalLight('#fff6e6', 2.5);
+  scene.add(new HemisphereLight('#ffffff', '#c4c9d0', 1.25));
+  const sun = new DirectionalLight('#ffffff', 1.9);
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(small ? 1024 : 2048);
   sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
+  sun.shadow.radius = 5;
   scene.add(sun, sun.target);
+  // a studio around the scene, so lacquer and rivets have something to reflect
+  const pm = new PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.3; pm.dispose();
+  const floor = new Mesh(new PlaneGeometry(60, 60).rotateX(-Math.PI / 2), new ShadowMaterial({ opacity: 0.2 }));
+  floor.receiveShadow = true; scene.add(floor);
 
   const mat = (color, roughness = 0.85) => new MeshStandardMaterial({ color, roughness });
 
@@ -49,11 +55,11 @@ export function start(canvas, stage, panels, tags) {
   const leafShape = new Shape();
   leafShape.moveTo(0, -R); leafShape.lineTo(LEN, -R); leafShape.absarc(LEN, 0, R, -Math.PI / 2, Math.PI / 2, false);
   leafShape.lineTo(0, R); leafShape.absarc(0, 0, R, Math.PI / 2, Math.PI * 1.5, false);
-  const leafGeo = new ExtrudeGeometry(leafShape, { depth: THK * 0.86, bevelEnabled: false, curveSegments: 14 });
+  const leafGeo = new ExtrudeGeometry(leafShape, { depth: THK * 0.86 - 0.036, bevelEnabled: true, bevelThickness: 0.018, bevelSize: 0.018, bevelOffset: -0.018, bevelSegments: 3, curveSegments: 22 });
   const texture = printLeaves(small ? 1024 : 2048);
   texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  const face = new MeshStandardMaterial({ map: texture, roughness: 0.55 });
-  const edges = [mat('#E9C98F', 0.8), mat('#D8A21C', 0.7)];   // bare birch and paint, so the closed rule shows its layers
+  const face = new MeshPhysicalMaterial({ map: texture, roughness: 0.42, clearcoat: 0.45, clearcoatRoughness: 0.18 });
+  const edges = [mat('#F6DEC6', 0.7), mat('#E8480C', 0.55)];   // bare birch and paint, so the closed rule shows its layers
   const leaves = [];
   const rule = new Group();
   for (let i = 0; i < N; i++) {
@@ -67,13 +73,14 @@ export function start(canvas, stage, panels, tags) {
     m.castShadow = m.receiveShadow = true;
     leaves.push(m); rule.add(m);
   }
-  const rivets = new InstancedMesh(new CylinderGeometry(0.15, 0.17, 0.05, 20).rotateX(Math.PI / 2), mat('#C9CED1', 0.35), N - 1);
+  const steel = new MeshStandardMaterial({ color: '#BFC4CA', roughness: 0.3, metalness: 0.8, envMap: scene.environment, envMapIntensity: 0.9 });
+  const rivets = new InstancedMesh(new CylinderGeometry(0.15, 0.17, 0.05, 20).rotateX(Math.PI / 2), steel, N - 1);
   rivets.castShadow = true; rivets.frustumCulled = false;
   rule.add(rivets);
   scene.add(rule);
 
   /* ---------- the curve ---------- */
-  const front = mat('#14404C', 0.95), top = mat('#2B6976', 0.95);
+  const front = mat('#C9CED5', 0.95), top = mat('#E6E9EC', 0.9);
   const slab = (a, b, shift) => {
     const s = new Shape(), n = 180;
     s.moveTo(a + shift, -60);
@@ -101,13 +108,13 @@ export function start(canvas, stage, panels, tags) {
   }
   const pegs = new InstancedMesh(peg, new MeshLambertMaterial(), spots.length);
   pegs.castShadow = true; pegs.frustumCulled = false;
-  const pale = new Color(PALE), won = new Color(YELLOW), tint = new Color(), dummy = new Object3D();
+  const pale = new Color(PALE), won = new Color(ACCENT), tint = new Color(), dummy = new Object3D();
   scene.add(pegs);
 
   /* ---------- the product ---------- */
   const product = new Group();
-  const box = new Mesh(new BoxGeometry(1.15, 1.15, 1.15), mat('#FBFAF7', 0.7));
-  const band = new Mesh(new BoxGeometry(1.17, 0.24, 1.17), mat(RED, 0.6));
+  const box = new Mesh(new BoxGeometry(1.15, 1.15, 1.15), mat('#1B1D20', 0.4));
+  const band = new Mesh(new BoxGeometry(1.17, 0.24, 1.17), mat(ACCENT, 0.45));
   box.castShadow = band.castShadow = true;
   product.add(box, band); scene.add(product);
 
@@ -182,7 +189,7 @@ export function start(canvas, stage, panels, tags) {
     const bar = stage.querySelector('.bar').getBoundingClientRect().bottom - box.top, side = parseFloat(getComputedStyle(hero).insetInlineStart) || 20;
     const free = narrow ? { l: side, r: W - side, t: say.bottom + 14, b: button.top - box.top - 14 }
       : { l: Math.max(say.right, head.right) + W * 0.035, r: W - side * 0.8, t: bar + 8, b: H - 24 };
-    const wide = Math.max(90, Math.min(free.r - free.l, (free.b - free.t) * 1.45, Math.max(760, W * 0.38)));
+    const wide = Math.max(90, Math.min(free.r - free.l, (free.b - free.t) * 1.45, Math.max(860, W * 0.44)));
     const w = 4.1 * W / wide, high = wide / 1.8;
     const cx = (free.l + free.r) / 2, cy = (free.t + free.b) / 2;
     Object.assign(keys[0], { fit: true, w, sx: (cx + 0.09 * wide) / W, sy: (cy + 0.12 * high) / H });
@@ -199,19 +206,21 @@ export function start(canvas, stage, panels, tags) {
 
   const mix = (k, a, b, t) => { const v = (o) => Array.isArray(o[k]) ? o[k][narrow ? 1 : 0] : o[k]; return lerp(v(a), v(b), t); };
 
-  function draw(u, hand = 0) {
+  function draw(u, hand = 0, turn = 0, nod = 0) {
     const last = panels.length - 1; u = clamp(u || 0, 0, last);
     const i = Math.min(last - 1, Math.floor(u)), f = smooth((u - i - 0.2) / 0.6), a = keys[i], b = keys[i + 1];
     const at = i + f;                                       // eased position, rests on every panel
     // a wide window shows more air, not a giant rule
     const wide = narrow ? clamp((W / H) / 0.46, 1, 1.5) : clamp((W / H) / 1.6, 0.8, 1.5);
     const wideOf = (o) => (Array.isArray(o.w) ? o.w[narrow ? 1 : 0] : o.w) * (o.fit ? 1 : wide);
-    const w = lerp(wideOf(a), wideOf(b), f), az = mix('az', a, b, f) * Math.PI / 180, el = mix('el', a, b, f) * Math.PI / 180;
+    const w = lerp(wideOf(a), wideOf(b), f), free = 1 - smooth(at), az = (mix('az', a, b, f) + turn * 16 * free) * Math.PI / 180, el = (mix('el', a, b, f) + nod * 9 * free) * Math.PI / 180;
     const x = mix('x', a, b, f), y = lerp(a.y + (a.high ? sky.y : 0), b.y + (b.high ? sky.y : 0), f), dist = w / cam.aspect / (2 * Math.tan(cam.fov * Math.PI / 360));
     cam.position.set(x + Math.sin(az) * Math.cos(el) * dist, y + Math.sin(el) * dist, RULE_Z + Math.cos(az) * Math.cos(el) * dist);
     cam.lookAt(x, y, RULE_Z);
     cam.near = Math.max(0.5, dist - 40); cam.far = dist + 90;
     cam.setViewOffset(W, H, (0.5 - mix('sx', a, b, f)) * W, (0.5 - mix('sy', a, b, f)) * H, W, H);
+
+    floor.position.set(sky.x, sky.y - 1.15, 0); floor.material.opacity = 0.15 * free; floor.visible = free > 0.01;
 
     const down = clamp((at - 13) / 1);
     poseRule(clamp(Math.max(at, (0.17 + 0.13 * hand) * (1 - at)), 0, 9), down, 1 - smooth(at), at < 11.9 ? sky.y : narrow ? 25 : 15.5); // while out of sight it moves close
@@ -259,23 +268,23 @@ export function start(canvas, stage, panels, tags) {
     const h = w / ((LEN + WID) / WID), c = document.createElement('canvas');
     c.width = w; c.height = Math.round(h * N);
     const q = c.getContext('2d'), un = w / (LEN + WID), x0 = un * WID / 2;
-    q.fillStyle = YELLOW; q.fillRect(0, 0, c.width, c.height);
+    q.fillStyle = PAINT; q.fillRect(0, 0, c.width, c.height);
     for (let i = 0; i < N; i++) {
       q.save(); q.translate(0, i * h);
       const e = h * 0.02, step = un * LEN / 20;             // twenty centimetres on every leaf, numbered through
-      q.fillStyle = RED;
+      q.fillStyle = TIP;
       if (i === 0) q.fillRect(0, 0, x0 * 0.62, h);
       if (i === N - 1) q.fillRect(w - x0 * 0.62, 0, x0 * 0.62, h);
-      q.fillStyle = INK;
+      q.fillStyle = PRINT;
       for (let k = 1; k < 100; k++) {
         const x = x0 + step * k / 5, big = k % 5 === 0, half = false;
         q.fillRect(x - (big ? 1.4 : 0.8) * w / 2048, e, (big ? 2.8 : 1.6) * w / 2048, h * (big ? 0.2 : 0.11));
       }
-      q.textAlign = 'center'; q.textBaseline = 'alphabetic'; q.font = `600 ${h * 0.12}px "Radio Canada Big"`;
+      q.textAlign = 'center'; q.textBaseline = 'alphabetic'; q.font = `500 ${h * 0.115}px "Host Grotesk"`;
       for (let k = 2; k < 20; k += 2) q.fillText(String(i * 20 + k), x0 + step * k, h * 0.35);
-      q.font = `600 ${h * 0.43}px "Radio Canada Big"`;
+      q.font = `500 ${h * 0.4}px "Host Grotesk"`;
       const room = w - x0 * 4.4, wide = q.measureText(WORDS[i]).width;
-      if (wide > room) q.font = `600 ${h * 0.43 * room / wide}px "Radio Canada Big"`;
+      if (wide > room) q.font = `500 ${h * 0.4 * room / wide}px "Host Grotesk"`;
       q.fillText(WORDS[i], w / 2, h * 0.81);
       q.restore();
     }

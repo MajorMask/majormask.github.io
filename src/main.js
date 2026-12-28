@@ -15,7 +15,7 @@ async function run() {
   const probe = document.createElement('canvas').getContext('webgl2');
   if (!probe) return;
   probe.getExtension('WEBGL_lose_context')?.loseContext();
-  try { await Promise.all([document.fonts.load('600 40px "Radio Canada Big"')]); } catch {}
+  try { await Promise.all([document.fonts.load('500 40px "Host Grotesk"')]); } catch {}
 
   root.classList.add('live');
   stage.prepend(canvas);
@@ -23,7 +23,7 @@ async function run() {
   try { world = start(canvas, stage, panels, document.querySelector('.tags')); } catch (e) { root.classList.remove('live'); canvas.remove(); return; }
 
   const n = panels.length;
-  let goal = 0, now = -1, frame = 0, before = 0, seen = true, active = -2, hand = 0, reach = 0;
+  let goal = 0, now = -1, frame = 0, before = 0, seen = true, active = -2, hand = 0, reach = 0, turn = 0, nod = 0, wantTurn = 0, wantNod = 0;
   const read = () => { const r = journey.getBoundingClientRect(); const way = r.height - stage.clientHeight; goal = way > 0 ? Math.min(1, Math.max(0, -r.top / way)) * (n - 1) : 0; };
   // text rests while its picture rests and is away while things move past it
   const show = (u) => {
@@ -38,14 +38,17 @@ async function run() {
     now += (goal - now) * (1 - Math.exp(-passed * 10));   // same feel at 60 and 120 pictures a second
     if (Math.abs(goal - now) < 0.0008) now = goal;
     hand += (reach - hand) * (1 - Math.exp(-passed * 7)); if (Math.abs(reach - hand) < 0.004) hand = reach;
-    world.draw(now, hand); show(now);
-    if ((now !== goal || hand !== reach) && seen) frame = requestAnimationFrame(tick); else before = 0;
+    const soft = 1 - Math.exp(-passed * 5);
+    turn += (wantTurn - turn) * soft; nod += (wantNod - nod) * soft;
+    if (Math.abs(wantTurn - turn) < 0.003) turn = wantTurn; if (Math.abs(wantNod - nod) < 0.003) nod = wantNod;
+    world.draw(now, hand, turn, nod); show(now);
+    if ((now !== goal || hand !== reach || turn !== wantTurn || nod !== wantNod) && seen) frame = requestAnimationFrame(tick); else before = 0;
   };
   const ask = () => { if (!frame && seen) frame = requestAnimationFrame(tick); };
 
   addEventListener('scroll', () => { root.classList.add('moved'); read(); ask(); }, { passive: true });
-  // the closed rule gives a little when the mouse comes near, like the real thing
-  if (matchMedia('(hover: hover)').matches) stage.addEventListener('pointermove', (e) => { if (now > 0.6) return; reach = Math.min(1, Math.max(0, e.clientX / stage.clientWidth * 1.4 - 0.4)); ask(); });
+  // the closed rule turns with the mouse and opens a little when it comes near
+  if (matchMedia('(hover: hover)').matches) stage.addEventListener('pointermove', (e) => { if (now > 0.6) return; wantTurn = 1 - 2 * e.clientX / stage.clientWidth; wantNod = 2 * e.clientY / stage.clientHeight - 1; reach = Math.min(1, Math.max(0, e.clientX / stage.clientWidth * 1.4 - 0.4)); ask(); });
   new ResizeObserver(() => { world.size(); read(); now = goal; world.draw(now); show(now); }).observe(stage);
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { read(); ask(); } }).observe(stage);
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); root.classList.remove('live'); canvas.remove(); });
@@ -63,7 +66,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const list = document.querySelector('#services');
 if (list && Array.isArray(window.SERVICES) && window.SERVICES.length) {
   list.innerHTML = window.SERVICES.map((s) => `<article class="service"><h3>${esc(s.title)}</h3><p class="for">${esc(s.forWhom)}</p><ul class="asks">${
-    s.questions.map((q) => `<li><h4>${esc(q.ask)}</h4><p>${esc(q.answer)}</p><p class="from">From the rule:</p><p class="uses">${q.leaves.map((l) => `<b>${esc(l)}</b>`).join('<span class="sr">, </span>')}</p></li>`).join('')
+    s.questions.map((q) => `<li>${q.picture ? `<img src="${esc(q.picture)}" alt="" width="1200" height="900" loading="lazy">` : ''}<h4>${esc(q.ask)}</h4><p>${esc(q.answer)}</p><p class="uses">From the rule: ${q.leaves.map((l) => `<b>${esc(l)}</b>`).join(', ')}</p></li>`).join('')
   }</ul></article>`).join('');
 }
 
