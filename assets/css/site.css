@@ -196,6 +196,28 @@ html:not(.live) .panel:not(.hero) { display: grid; gap: .5rem 3rem; padding-bloc
 .button:hover::after { transform: translateX(110%); transition: transform .8s cubic-bezier(.3,.6,.3,1); }
 .next .button { background: var(--cream); color: var(--ink); } .next .button:hover { background: #fff; }
 
+/* ---------- tiles ---------- */
+.videos { padding-top: clamp(4rem, 9vw, 9rem); }
+.videos h2 { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.8rem); line-height: 1.08; margin-bottom: clamp(1.8rem, 3.5vw, 3.5rem); }
+.shelf { padding-top: clamp(2.5rem, 5vw, 5rem); padding-bottom: clamp(4rem, 9vw, 9rem); }
+.shelf section + section { margin-top: clamp(3rem, 6vw, 6rem); }
+.shelf h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.3rem); margin-bottom: 1.4rem; }
+.bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(11.5rem, auto); grid-auto-flow: dense; gap: clamp(.75rem, 1.4vw, 1.4rem); }
+.tile a { position: relative; display: flex; flex-direction: column; height: 100%; padding: clamp(1rem, 1.6vw, 1.6rem); border-radius: 1.6rem; overflow: hidden; color: var(--ink); background: var(--white); text-decoration: none; transition: transform .45s cubic-bezier(.2,.7,.3,1), box-shadow .45s; }
+.tile strong { font: 400 clamp(1.12rem, 1rem + .5vw, 1.5rem)/1.2 var(--display); letter-spacing: -.02em; text-wrap: balance; overflow-wrap: break-word; }
+.tile span { margin-top: .5rem; color: var(--soft); line-height: 1.45; }
+.tile small { margin-top: auto; padding-top: 1rem; font-size: .95rem; color: var(--soft); }
+.wide, .big { grid-column: span 2; } .tall, .big { grid-row: span 2; }
+.big strong { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.8rem); }
+.green a, .dark a { background: var(--accent); color: var(--cream); } .green span, .green small, .dark span, .dark small { color: var(--cream); }
+.brass a { background: #E4D3B2; } .brass span, .brass small { color: #4A4636; }
+.tile img { object-fit: cover; }
+.big img { width: calc(100% + 2 * clamp(1rem, 1.6vw, 1.6rem)); max-width: none; margin: calc(-1 * clamp(1rem, 1.6vw, 1.6rem)) calc(-1 * clamp(1rem, 1.6vw, 1.6rem)) 1.4rem; flex: 1 1 14rem; min-height: 14rem; height: 0; object-position: 50% 100%; }
+.photo img { width: 100%; flex: 1 1 9rem; min-height: 9rem; height: 0; border-radius: 1rem; margin-bottom: 1rem; object-position: 50% 20%; }
+@media (hover: hover) { .tile a:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgb(28 36 32 / .12); } }
+@media (min-width: 60rem) { .bento { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(13.5rem, auto); } }
+@media (prefers-reduced-motion: reduce) { .tile a { transition: none; } .tile a:hover { transform: none; } }
+
 /* ---------- experience page ---------- */
 .top { padding-top: clamp(2rem, 7vh, 5rem); }
 .top h1 { max-width: 14ch; }
@@ -205,7 +227,7 @@ html:not(.live) .panel:not(.hero) { display: grid; gap: .5rem 3rem; padding-bloc
 .kinds button { font: 400 1rem/1 var(--text); color: var(--soft); background: none; border: 1px solid #7B867F; border-radius: 2em; padding: .8em 1.15em .85em; cursor: pointer; transition: background-color .18s, color .18s; }
 .kinds button:hover { background: var(--white); color: var(--ink); }
 .kinds button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-.years { display: grid; grid-template-columns: 2.4rem 1fr; gap: clamp(1rem, 4vw, 4rem); margin-top: clamp(2.5rem, 6vw, 5rem); padding-bottom: clamp(4rem, 9vw, 8rem); }
+.years { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: clamp(1rem, 4vw, 4rem); margin-top: clamp(2.5rem, 6vw, 5rem); padding-bottom: clamp(4rem, 9vw, 8rem); }
 .ruler { position: relative; border-radius: 1.2rem; overflow: hidden; background: #DDE1DB; }
 .ruler i { position: absolute; inset: 0; background: var(--accent); transform-origin: top; }
 .ruler::after { content: ""; position: absolute; inset: 1.2rem 0; background:
@@ -220,14 +242,14 @@ html:not(.live) .panel:not(.hero) { display: grid; gap: .5rem 3rem; padding-bloc
 .job > * { margin: 0; }
 .job h3 { font-size: 1em; letter-spacing: 0; line-height: 1.4; }
 .job .where, .job .did { color: var(--soft); } .job .did { display: none; }
-.when { margin-left: .8rem; white-space: nowrap; }
+.when { margin-left: .8rem; display: inline-block; }
 .job.main { display: block; padding-block: 0 2rem; }
 .job.main h3 { font-size: clamp(1.45rem, 1.2rem + .9vw, 2.1rem); line-height: 1.15; letter-spacing: -.028em; }
 .job.main .where { margin-top: .4rem; }
 .job.main .did { display: block; max-width: 38rem; margin-top: .4rem; color: var(--ink); }
 .job a { text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .25em; }
 @media (min-width: 64rem) { .year-group { grid-template-columns: 13rem 1fr; } .year-group > h2 { position: sticky; top: 6.5rem; align-self: start; } }
-@media (max-width: 40rem) { .years { grid-template-columns: 1.5rem 1fr; } .job { display: block; } .job:not(.main) { padding-block: .6rem; } }
+@media (max-width: 40rem) { .years { grid-template-columns: 1.5rem minmax(0, 1fr); } .job { display: block; } .job:not(.main) { padding-block: .6rem; } }
 .next { background: var(--accent); color: var(--cream); padding-block: clamp(4rem, 9vw, 8rem); }
 .next h2 { font-size: clamp(1.9rem, 1.2rem + 2.8vw, 4.2rem); line-height: 1.08; max-width: 20ch; }
 .next p { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; }
@@ -252,3 +274,4 @@ html:not(.live) .panel:not(.hero) { display: grid; gap: .5rem 3rem; padding-bloc
 .simple *, .simple *::before, .simple *::after { transition: none !important; animation: none !important; }
 .simple .mail { font-size: 1.5rem; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.simple .bento, .simple .tile a { display: block !important; } .simple .tile a { text-decoration: none !important; color: #101010; background: none; padding: 1rem 0; border-radius: 0; box-shadow: none; transform: none; } .simple .tile a > * { display: block; margin: 0; padding: 0; color: #101010; } .simple .tile img { display: none; } .simple .tile strong { font-size: 1.5rem; text-decoration: underline; } .simple .videos { padding-block: 2.2rem; border-top: 3px solid #101010; }
