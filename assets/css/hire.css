@@ -72,7 +72,7 @@
 /* phone and upright tablet: object on top, words on a card below it */
 @media (max-width: 56.25rem) {
   .turning .night { touch-action: pan-y; }
-  .turning .opening { align-items: end; padding-block: 47svh 1.2rem; min-height: 0; }
+  .turning .opening { align-items: end; padding-block: calc(56svh - 4rem) 1.2rem; min-height: 0; }
   .turning .night .words { max-width: 38rem; margin-inline: auto; }
   .turning :is(.case, .days li) { justify-content: flex-end; min-height: 0; padding-top: 66svh; padding-bottom: 8svh; }
   .turning .opening .words, .turning :is(.case, .days li, .intro-line, .contact) > .words, .turning .intro-line, .turning .contact .words { background: rgb(18 47 38 / .9); backdrop-filter: blur(14px); border-radius: 1.3rem; padding: 1.4rem 1.3rem 1.5rem; width: auto; } .turning .night .intro-line { padding: 1.4rem 1.3rem 1.5rem; }
