@@ -1,0 +1,73 @@
+/* Page for recruiters: sealed envelopes on a bottle green desk. Without JavaScript every letter lies open. */
+.hire { --kraft: #E3D2B1; --kraft-2: #D8C39C; --kraft-3: #CBB387; --paper: #FCFAF4; }
+@media (min-width: 46.01rem) { .hire .bar { position: sticky; top: 0; z-index: 20; background: rgb(238 240 236 / .86); backdrop-filter: blur(14px); } }
+.hire .lead-in { max-width: 40rem; margin-top: 1.1rem; }
+.hire h2:not(.sr, .voices h2, .paper h2) { font-size: clamp(2.1rem, 1.3rem + 2.8vw, 4.4rem); line-height: 1.05; letter-spacing: -.042em; max-width: 18ch; }
+
+.desk-top { background: var(--accent); color: var(--cream); margin-inline: clamp(.5rem, 1.2vw, 1.2rem); border-radius: 2rem; padding-block: clamp(2.6rem, 9vh, 7rem); }
+.desk-top .wrap { display: grid; gap: 3.5rem clamp(2rem, 6vw, 7rem); align-items: center; padding-inline: calc(var(--side) - clamp(.5rem, 1.2vw, 1.2rem)); }
+.desk-top .say { color: #D5DED3; max-width: 33rem; margin-block: 1.5rem 2rem; }
+.desk-top .button { background: var(--cream); color: var(--ink); } .desk-top .button:hover { background: #fff; }
+.desk-top :focus-visible { outline-color: var(--cream); }
+@media (min-width: 60rem) { .desk-top .wrap { grid-template-columns: 1.15fr 1fr; } }
+
+/* the envelope: back, flap, letter, front, seal. --h is its height, --f the height of the flap */
+.post { --h: 13rem; --f: 7.4rem; position: relative; display: grid; perspective: 1100px; }
+.post > * { grid-area: 1 / 1; }
+.post i { display: block; align-self: end; pointer-events: none; }
+.back { height: var(--h); background: var(--kraft-3); border-radius: .5rem; box-shadow: 0 1.4rem 2.4rem -1rem rgb(10 30 24 / .38); }
+.flap { height: var(--f); margin-bottom: calc(var(--h) - var(--f)); background: linear-gradient(var(--kraft), var(--kraft-2)); clip-path: polygon(0 0, 100% 0, 53% 97%, 50% 100%, 47% 97%); transform-origin: 50% 0; z-index: 4; transition: transform .55s cubic-bezier(.4, 0, .3, 1), z-index 0s .28s; }
+.front { height: var(--h); z-index: 3; border-radius: .5rem; background: linear-gradient(var(--kraft-2), var(--kraft)); clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); }
+.seal { width: 3.3rem; height: 3.3rem; margin: 0 auto calc(var(--h) - var(--f) - 1.5rem); justify-self: center; z-index: 5; border-radius: 47% 53% 50% 50% / 52% 48% 54% 46%; background: radial-gradient(circle at 36% 30%, #3f7a67, var(--accent) 60%); box-shadow: 0 .2rem .4rem rgb(20 40 30 / .4), inset 0 0 0 .32rem rgb(255 255 255 / .09); transition: opacity .2s, transform .3s; }
+.slot { z-index: 2; overflow: hidden; margin-inline: 4%; display: grid; align-items: end; padding-top: .6rem; }
+.paper { background: var(--paper); color: var(--ink); border-radius: .4rem .4rem 0 0; padding: clamp(1.1rem, 2.2vw, 1.8rem) clamp(1.1rem, 2.4vw, 2rem) calc(var(--h) + .4rem); box-shadow: 0 0 .5rem rgb(20 40 30 / .16); transition: transform .8s cubic-bezier(.2, .9, .25, 1) .3s; outline-offset: -5px; position: relative; }
+.paper h2, .paper h4 { font-size: clamp(1.3rem, 1.1rem + .7vw, 1.75rem); line-height: 1.18; letter-spacing: -.025em; }
+.paper p { color: var(--soft); margin-top: .7rem; font-size: 1.05rem; }
+.paper .yours { margin: 0 0 .9rem; padding-bottom: .8rem; border-bottom: 1px solid var(--line); color: var(--ink); }
+.paper .src { font-size: .98rem; } .paper .src a { color: var(--ink); text-decoration-color: var(--accent); }
+.again { font: 400 .98rem/1 var(--text); color: var(--ink); position: absolute; left: 50%; bottom: calc(var(--h) * .64); transform: translateX(-50%); padding: .85em .9em; white-space: nowrap; background: none; border: 0; border-radius: 2em; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; } .again:hover { background: #ECEBE2; }
+.hello { --h: clamp(14rem, 21vw, 21rem); --f: clamp(8rem, 12vw, 12rem); max-width: 34rem; width: 100%; justify-self: center; margin-top: 2.5rem; }
+
+/* open */
+.post:not(.shut) .flap { transform: rotateX(180deg); z-index: 1; background: var(--kraft-3); }
+.post:not(.shut) .seal { opacity: 0; transform: scale(.7); }
+.shut .paper { transform: translateY(102%); visibility: hidden; transition: transform .45s cubic-bezier(.6, 0, .8, .4), visibility 0s .45s; }
+.shut .flap { transition-delay: .35s, .6s; } .shut .seal { transition-delay: .8s; }
+
+.problems { padding-block: clamp(4rem, 9vw, 9rem); }
+.cases { display: grid; gap: clamp(3.5rem, 6vw, 6rem) clamp(2rem, 6vw, 7rem); margin-top: clamp(2.5rem, 5vw, 5rem); }
+.case { display: grid; grid-template-rows: auto auto 1fr; }
+.case h3 { font-size: clamp(1.4rem, 1.15rem + 1vw, 2.1rem); line-height: 1.18; letter-spacing: -.03em; }
+.case .where { color: var(--soft); font-size: 1rem; margin-block: .8rem 1.4rem; }
+.table { display: grid; } .table > * { grid-area: 1 / 1; }
+.guess { align-self: start; z-index: 6; pointer-events: none; transition: opacity .25s; } .guess > p { color: var(--soft); }
+.guess div { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .7rem; }
+.guess button { pointer-events: auto; font: 400 1.05rem/1.2 var(--text); color: var(--ink); background: var(--white); border: 1px solid #7B867F; border-radius: 1.6em; padding: .72em 1.15em .78em; min-height: 2.75rem; cursor: pointer; transition: transform .3s cubic-bezier(.3, 1.8, .5, 1), background-color .18s, color .18s; }
+.guess button:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(-3px) rotate(-1deg); } .guess button:active { transform: scale(.95); }
+.ready .guess { padding-bottom: calc(var(--room, 13rem) + 2.2rem); } .ready .post { align-self: end; }
+.opened .guess { opacity: 0; visibility: hidden; }
+.case:not(.opened) .post.shut { cursor: pointer; } .case:not(.opened) .post.shut .seal { transition: transform .35s cubic-bezier(.3, 1.8, .5, 1), opacity .2s; }
+@media (min-width: 62rem) { .cases { grid-template-columns: 1fr 1fr; } }
+
+.role { background: var(--white); padding-block: clamp(4rem, 9vw, 9rem); }
+.days { list-style: none; margin: clamp(2.5rem, 5vw, 5rem) 0 0; padding: 0; display: grid; gap: 2.2rem clamp(1.5rem, 4vw, 4.5rem); }
+.days li { border-top: 2px solid var(--accent); padding-top: 1.2rem; }
+.days h3, .fit h3 { font-size: clamp(1.4rem, 1.15rem + .9vw, 2rem); line-height: 1.18; } .days p { color: var(--soft); margin-top: .7rem; max-width: 34rem; }
+@media (min-width: 58rem) { .days { grid-template-columns: repeat(3, 1fr); } }
+
+.hands { padding-block: clamp(4rem, 9vw, 9rem); }
+.plain-rows li { display: grid; gap: .5rem 3rem; padding-block: 1.5rem; } .plain-rows .what { max-width: 42rem; }
+@media (min-width: 58rem) { .plain-rows li { grid-template-columns: 1fr 1.25fr; align-items: baseline; } }
+
+.fit { background: var(--cream); padding-block: clamp(3.5rem, 7vw, 7rem); }
+.fit .wrap { display: grid; gap: 3rem clamp(2rem, 6vw, 7rem); } .fit ul { margin-top: 1.1rem; } .fit li { padding-block: .7rem; border-top: 1px solid #D9CBB0; }
+@media (min-width: 52rem) { .fit .wrap { grid-template-columns: 1fr 1fr; } }
+.also { margin-top: 1.6rem; } .also a { margin-right: 1.4rem; text-decoration-color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) { .hire *, .hire *::before { transition: none !important; } }
+.simple .desk-top, .simple .fit, .simple .role { background: none; color: #101010; margin: 0; border-radius: 0; padding-block: 2rem; border-top: 3px solid #101010; } .simple .desk-top { border: 0; } .simple .desk-top .say { color: #101010; }
+.simple .desk-top .button { background: #101010; color: #fff; }
+.simple .hire :is(.desk-top .wrap, .cases, .days, .fit .wrap, .post, .plain-rows li, .table) { display: block; max-width: 50rem; padding-inline: 0; } .simple .hire .wrap { padding-inline: 1.25rem !important; }
+.simple .post i, .simple .guess { display: none; } .simple .paper { box-shadow: none; padding: 1rem 0; background: none; } .simple .slot { margin: 0; display: block; } .simple .paper p, .simple .case .where { color: #101010; font-size: 1em; }
+.simple .case, .simple .days li, .simple .fit .wrap > div { display: block; margin-top: 2rem; } .simple .fit li { border-color: #101010; } .simple .hire .bar { position: static; background: none; }
+.simple .plain-rows strong { text-decoration: none !important; } .simple .paper a { text-decoration: underline !important; }

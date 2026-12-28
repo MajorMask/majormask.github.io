@@ -1,6 +1,7 @@
 import { start } from './journey.js';
 import { effects } from './effects.js';
 import { controls } from './controls.js';
+import { letters } from './letters.js';
 
 const root = document.documentElement;
 const journey = document.querySelector('.journey');
@@ -76,3 +77,4 @@ if (list && Array.isArray(window.SERVICES) && window.SERVICES.length) {
 }
 
 effects(calm.matches || simple);
+letters(calm.matches || simple);
