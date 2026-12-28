@@ -151,3 +151,4 @@ html:not(.live) .panel:not(.hero) { display: grid; gap: .5rem 3rem; padding-bloc
   .tags li { font-size: .8rem; }
 }
 @media print { .live .stage { position: static; height: auto; } .live .journey { height: auto; } .live .stage canvas, .tags { display: none !important; } .live .panel { position: static; opacity: 1; margin-block: 1rem; } }
+.nb { white-space: nowrap; }
