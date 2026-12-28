@@ -1,6 +1,15 @@
-# Portfolio: My Personal Website
+# majormask.github.io
 
-Welcome to my personal portfolio website's GitHub repository!
+Manan Aggarwal's website. Plain files, served by GitHub Pages: no build on the server, no cookies, no requests to other servers.
 
-🔗 Check out the live site here: [Click Me!](https://majormask.github.io
-)
+| Want to | Do |
+|---|---|
+| look at it on this computer | `python3 -m http.server 8000 --bind 127.0.0.1`, then open http://127.0.0.1:8000 |
+| add or change a service | `data/services.js`: copy one block, change the words |
+| show the case studies | `index.html`: search for "CASE STUDIES" and follow the note there |
+| change other text | `index.html` |
+| change the 3D scene | `src/journey.js`, then run `build.sh` (needs esbuild and three.js 0.187.0) |
+
+After a change in `data/services.js`, copy the same words into the section `id="services"` in `index.html`. Visitors without JavaScript read that copy.
+
+Licences: Besley and Anek Latin (SIL Open Font License), three.js (MIT), all in `licenses/`.

@@ -1,0 +1,64 @@
+import { start } from './journey.js';
+
+const root = document.documentElement;
+const journey = document.querySelector('.journey');
+const stage = document.querySelector('.stage');
+const panels = [...document.querySelectorAll('.panel')];
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+async function run() {
+  if (calm.matches) return;
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-hidden', 'true');
+  const probe = document.createElement('canvas').getContext('webgl2');
+  if (!probe) return;
+  probe.getExtension('WEBGL_lose_context')?.loseContext();
+  try { await Promise.all([document.fonts.load('600 40px Besley'), document.fonts.load('600 20px "Anek Latin"')]); } catch {}
+
+  root.classList.add('live');
+  stage.prepend(canvas);
+  let world;
+  try { world = start(canvas, stage, panels, document.querySelector('.tags')); } catch (e) { root.classList.remove('live'); canvas.remove(); return; }
+
+  const n = panels.length;
+  let goal = 0, now = -1, frame = 0, before = 0, seen = true, active = -2;
+  const read = () => { const r = journey.getBoundingClientRect(); goal = Math.min(1, Math.max(0, -r.top / (r.height - stage.clientHeight))) * (n - 1); };
+  // text rests while its picture rests and is away while things move past it
+  const show = (u) => {
+    const near = Math.round(u), off = u - near, late = panels[near].classList.contains('late') ? 0.2 : 0.38;
+    const i = off > 0.4 || off < -late ? -1 : near;
+    if (i === active) return;
+    active = i; panels.forEach((p, k) => p.classList.toggle('on', k === i));
+  };
+  const tick = (time) => {
+    const passed = Math.min(0.3, before ? (time - before) / 1000 : 0.016);
+    frame = 0; before = time;
+    now += (goal - now) * (1 - Math.exp(-passed * 10));   // same feel at 60 and 120 pictures a second
+    if (Math.abs(goal - now) < 0.0008) now = goal;
+    world.draw(now); show(now);
+    if (now !== goal && seen) frame = requestAnimationFrame(tick); else before = 0;
+  };
+  const ask = () => { if (!frame && seen) frame = requestAnimationFrame(tick); };
+
+  addEventListener('scroll', () => { root.classList.add('moved'); read(); ask(); }, { passive: true });
+  new ResizeObserver(() => { world.size(); read(); now = goal; world.draw(now); show(now); }).observe(stage);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { read(); ask(); } }).observe(stage);
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); root.classList.remove('live'); canvas.remove(); });
+  calm.addEventListener('change', () => location.reload());
+  // keyboard: a focused link brings its own panel into view
+  panels.forEach((p, i) => p.addEventListener('focusin', () => {
+    if (i !== active) scrollTo({ top: journey.offsetTop + i / (n - 1) * (journey.offsetHeight - stage.clientHeight) });
+  }));
+  read(); show(goal); world.draw(goal); now = goal;
+  window.__journey = { go: (u) => { now = goal = u; world.draw(u); show(u); }, info: world.info, canvas };
+}
+run();
+
+// Services come from data/services.js. The page holds the same text for visitors without JavaScript.
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const list = document.querySelector('#services');
+if (list && Array.isArray(window.SERVICES) && window.SERVICES.length) {
+  list.innerHTML = window.SERVICES.map((s) => `<article class="service"><h3>${esc(s.title)}</h3><p class="for">${esc(s.forWhom)}</p><ul class="asks">${
+    s.questions.map((q) => `<li><h4>${esc(q.ask)}</h4><p>${esc(q.answer)}</p><p class="uses"><span class="sr">Draws on: </span>${q.leaves.map((l) => `<b>${esc(l)}</b>`).join('<span class="sr">, </span>')}</p></li>`).join('')
+  }</ul></article>`).join('');
+}

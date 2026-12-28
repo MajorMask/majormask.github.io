@@ -1,949 +1,204 @@
 <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-        <!--==================== UNICONS ====================-->
-        <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
-        
-        <!--==================== SWIPER CSS ====================-->
-        <link rel="stylesheet" href="./packages/css/swiper-bundle.min.css">
-        
-        <!--==================== CSS ====================-->
-        <link rel="stylesheet" href="./packages/css/styles.css">
-
-        <title>Manan_Aggarwal</title>
-    </head>
-    <body>
-        <!--==================== HEADER ====================-->
-        <header class="header" id="header">
-            <nav class="nav container">
-                <a href="#" class="nav__logo">Manan Aggarwal</a>
-                <div class="nav__menu" id="nav-menu">
-                    <ul class="nav__list grid">
-                        <li class="nav__item">
-                            <a href="#home" class="nav__link">
-                                <i class="uil uil-estate nav__icon"></i>Home
-                            </a>
-                        </li>
-                        <li class="nav__item">
-                            <a href="#about" class="nav__link">
-                                <i class="uil uil-user nav__icon"></i>About
-                            </a>
-                        </li>
-                        <li class="nav__item">
-                            <a href="#skills" class="nav__link">
-                                <i class="uil uil-file-alt nav__icon"></i>Skills
-                            </a>
-                        </li>
-                          <li class="nav__item">
-                            <a href="#services" class="nav__link">
-                                <i class="uil uil-briefcase-alt nav__icon"></i>Services
-                            </a>
-                        </li>
-                        <li class="nav__item">
-                            <a href="#portfolio" class="nav__link">
-                                <i class="uil uil-scenery nav__icon"></i>Portfolio                                
-                            </a>
-                        </li>
-                        <li class="nav__item">
-                            <a href="#contact" class="nav__link">
-                                <i class="uil uil-message nav__icon"></i>Contact                               
-                            </a>
-                        </li>
-                    </ul>
-                    <i class="uil uil-times nav__close" id="nav-close"></i>
-                </div>
-                <div class="nav__btns">
-                    <!-- Theme change button -->
-
-                    <i class="uil uil-moon change-theme" id="theme-button"></i>
-
-                    <div class="nav__toggle" id="nav-toggle">
-                        <i class="uil uil-apps"></i>
-                    </div>
-                </div>
-            </nav>
-        </header>
-
-<script id="luma-checkout" src="https://embed.lu.ma/checkout-button.js"></script>
-
-        <!--==================== MAIN ====================-->
-        <main class="main">
-            <!--==================== HOME ====================-->
-            <section class="home section" id="home">
-                <div class="home__container container grid">
-                    <div class="home__content grid">
-                        <div class="home__social">
-                            <a href="https://www.linkedin.com/in/manan-agg/" target="_blank" class="home__social-icon">
-                                <i class="uil uil-linkedin-alt"></i>
-                            </a>
-                            <a href="https://twitter.com/Manan_Agg457" target="_blank" class="home__social-icon">
-                                <i class="uil uil-twitter-alt"></i>
-                            </a>
-                            <a href="https://www.github.com/MajorMask" target="_blank" class="home__social-icon">
-                                <i class="uil uil-github-alt"></i>
-                            </a>
-                        </div>
-
-                        <div class="home__img">
-                            <svg class="home__blob" width="300" viewBox="0 0 200 187" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                                <mask id="mask0" mask-type="alpha">
-                                    <path d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 165.547 
-                                    130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 129.362C2.45775 
-                                    97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 -0.149132 97.9666 
-                                    0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z"/>
-                                </mask>
-                                <g mask="url(#mask0)" cx="50">
-                                    <path d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 
-                                    165.547 130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 
-                                    129.362C2.45775 97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 
-                                    -0.149132 97.9666 0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z"/>
-                                    <image class="home__blob-img" x="" xlink:href="packages/images/manan1.gif" />
-                                </g>
-                            </svg>
-                        </div>
-
-                        <div class="home__data">
-                            <h1 class="home__title">Hi, My name's Manan</h1>
-                            <h3 class="home__subtitle">Machine Learning Engineer</h3>
-                            <p class="home__description">2+ years of experience in data science and machine learning with industry-grade deployed projects.</p>
-                            <a href="#contact" class="button button--flex home__button">
-                                Contact Me<i class="uil uil-message button__icon"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="home__scroll">
-                        <a href="#about" class="home__scroll-button button--flex">
-                            <i class="uil uil-mouse-alt home__scroll-mouse"></i>
-                            <span class="home__scroll-name">Scroll Down</span>
-                            <i class="uil uil-arrow-down home__scroll-arrow"></i>
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-            <!--==================== ABOUT ====================-->
-            <section class="about section" id="about">
-                <h2 class="section__title">About Me</h2>
-                <span class="section__subtitle">My Introduction</span>
-
-                <div class="about__container container grid">
-                    <img src="packages/images/manan2.jpg" alt="" class="about__img">
-                    <div class="about__data">
-                        <p class="about__description">
-                            2+ years of experience in Data Science working in Finance, Marketing and Tech. industry.
-                        </p>
-                        <div class="about__info">
-                            <div>
-                                <span class="about__info-title">02+</span>
-                                <span class="about__info-name">Years <br> experience</span>
-                            </div>
-                            <div>
-                                <span class="about__info-title">05+</span>
-                                <span class="about__info-name">Completed <br> certifications</span>
-                            </div>
-                            <div>
-                                <span class="about__info-title">03+</span>
-                                <span class="about__info-name">companies<br>worked</span>
-                            </div>
-                        </div>
-
-                        <div class="about__buttons">
-                            <a download="Manan_Aggarwal_Machine_Learning_2025" href="packages/pdf/ML Engineer_Manan Aggarwal.pdf (3)" class="button button--flex">
-                                Download CV<i class="uil uil-download-alt button__icon"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <section class="skills section" id="skills">
-    <h2 class="section__title">Upcoming Events</h2>
-    <div style="display: flex; justify-content: center;">
-        <iframe
-            src="https://luma.com/embed/event/evt-vyFGQQIEn9tt4KW/simple"
-            width="600"
-            height="450"
-            frameborder="0"
-            style="border: 1px solid #bfcbda88; border-radius: 4px;"
-            allow="fullscreen; payment"
-            aria-hidden="false"
-            tabindex="0"
-        ></iframe>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manan Aggarwal: help for better products the market isn’t buying yet</title>
+<meta name="description" content="You made the better product and the market still buys the old one. I find out who buys first, what stops the others, and what would move them.">
+<meta name="theme-color" content="#C6D6DB">
+<link rel="canonical" href="https://majormask.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://majormask.github.io/">
+<meta property="og:title" content="You made the better product. Now the market has to buy it.">
+<meta property="og:description" content="Manan Aggarwal helps makers of physical products into markets that aren’t waiting for them.">
+<meta property="og:image" content="https://majormask.github.io/assets/img/share.png">
+<meta property="og:image:alt" content="A yellow folding rule bridges the gap in the adoption curve, with a white box on top.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="preload" href="assets/fonts/Besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/AnekLatin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="data/services.js" defer></script>
+<script src="assets/js/site.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#offer">Skip to what I do</a>
+<main>
+  <div class="journey" style="--panels:17">
+    <div class="stage">
+      <header class="bar">
+        <p class="name">Manan Aggarwal</p>
+        <nav aria-label="Main"><a href="#offer">What I do</a><a href="#proof">Proof</a><a href="#contact">Write to me</a></nav>
+      </header>
+      <section class="panel hero">
+        <h1>You made the better product. Now the market has to buy it.</h1>
+        <p class="say">I help makers of physical products find out who buys first, what stops the others, and what would move them.</p>
+        <p><a class="button" href="#contact">Write to me</a></p>
+      </section>
+      <img class="still" src="assets/img/still-folded.webp" width="1400" height="950" alt="A yellow carpenter’s folding rule, closed. Manan Aggarwal is printed on the first leaf.">
+      <h2 class="head">What I bring, leaf by leaf</h2>
+      <article class="panel on-rule">
+        <p class="leaf">Writing</p>
+        <h3>I started out as a writer.</h3>
+        <p class="say">A blog in 2020, then ads and search articles. In 2024 I managed a team of more than 20 people writing for over eight clients. A product that nobody can explain in one sentence doesn’t get bought, so I look for the sentence.</p>
+      </article>
+      <article class="panel on-rule">
+        <p class="leaf">Data</p>
+        <h3>Then I wanted to check what I wrote.</h3>
+        <p class="say">I worked as a data scientist at Vertocity for over a year, and on machine learning systems at Memorial University in Canada. In 2025 I did the analysis for a Nordic index on diversity in business. I read your numbers before I believe a story about them, mine included.</p>
+      </article>
+      <article class="panel on-rule">
+        <p class="leaf">Radio</p>
+        <h3>Radio taught me to ask.</h3>
+        <p class="say">In autumn 2023 I was researcher, reporter and co-host in the news department of CHMR-FM in St. John’s, Canada. People will tell you why they didn’t buy. You have to ask, and then stay quiet for a while.</p>
+      </article>
+      <article class="panel on-rule">
+        <p class="leaf">Hackathons</p>
+        <h3>24 hours, and then you have to sell it.</h3>
+        <p class="say">First runner-up at Tech-a-Thon 2022, third at the startup hackathon of the Punjab Government. In Finland I worked on food deliveries and on cancer care at Junction. You learn fast which half of an idea a stranger understands.</p>
+      </article>
+      <article class="panel on-rule">
+        <p class="leaf">Machine vision</p>
+        <h3>I can talk to your engineers.</h3>
+        <p class="say">In Budapest in 2025 I worked on 3D digital twins at ELTE-Soft and on image search for LOT-ART, an art investment platform. Later that year I helped a small boat steer itself around obstacles in Greece. I want to know how your product works, and where it stops working.</p>
+      </article>
+      <article class="panel on-rule">
+        <p class="leaf">Carbon</p>
+        <h3>I have measured what “better” means.</h3>
+        <p class="say">In 2026 I was a sustainability analyst at Aalto University and worked on a model for the carbon footprint of software. A green claim without a number costs you trust. I look for the number a buyer can check.</p>
+      </article>
+      <article class="panel on-rule">
+        <p class="leaf">Four countries</p>
+        <h3>India, Canada, Hungary, Finland.</h3>
+        <p class="say">I have lived in all four. The price was different each time, and so were the rules and the person who had to say yes first. A product that sells well in one country can sit on the shelf in the next.</p>
+      </article>
+      <article class="panel on-rule">
+        <p class="leaf">Case studies</p>
+        <h3>Now I study why better products get stuck.</h3>
+        <p class="say">I take one company at a time: how the product works, what it costs, who has to buy it and what the law says. These are my own analyses from public sources. Nobody ordered them.</p>
+      </article>
+      <article class="panel on-rule">
+        <p class="leaf">Your product</p>
+        <h3>The last leaf is empty.</h3>
+        <p class="say">It is for what you know and I don’t: your product, your customers, and every “no” you have heard so far.</p>
+      </article>
+      <h2 class="head">Where it goes</h2>
+      <img class="still" src="assets/img/still-across.webp" width="1600" height="625" loading="lazy" alt="The adoption curve as a cut block with a gap in it. The opened rule lies along the curve and over the gap, and a white box stands on it.">
+      <article class="panel on-curve">
+        <p class="leaf">The market</p>
+        <h3>This is your market.</h3>
+        <p class="say">Every product meets the same five kinds of buyers, in the same order. Each peg stands for one buyer in 200. Your product starts on the left.</p>
+      </article>
+      <article class="panel on-curve">
+        <p class="leaf">Innovators</p>
+        <h3>Innovators buy because it is new.</h3>
+        <p class="say">They are 5 of the 200. They forgive almost everything, and there are very few of them.</p>
+      </article>
+      <article class="panel on-curve">
+        <p class="leaf">Early adopters</p>
+        <h3>Early adopters buy because they see what it could do.</h3>
+        <p class="say">27 of the 200. They live with rough edges to be ahead of the others.</p>
+      </article>
+      <article class="panel on-curve">
+        <p class="leaf">The chasm</p>
+        <h3>Then the orders stop.</h3>
+        <p class="say">The next buyers want proof from somebody like them, and the early ones are nothing like them. Many good products end here.</p>
+      </article>
+      <article class="panel on-curve late">
+        <p class="leaf">The way across</p>
+        <h3>This is the part I work on.</h3>
+        <p class="say">One narrow group of buyers on the other side. The reason they say no. The proof that would change it. Everything on the rule goes into finding those three.</p>
+      </article>
+      <article class="panel on-curve">
+        <p class="leaf">Early majority</p>
+        <h3>The early majority buys when it works for others.</h3>
+        <p class="say">68 of the 200. With them come the orders that fill a factory.</p>
+      </article>
+      <article class="panel on-curve">
+        <p class="leaf">Late majority and laggards</p>
+        <h3>After that, the market pulls.</h3>
+        <p class="say">The late majority, another 68, buys when not having it feels odd. The last 32 buy when the old thing is gone.</p>
+      </article>
+      <ul class="tags" aria-hidden="true"><li>Innovators</li><li>Early adopters</li><li class="gap">The chasm</li><li>Early majority</li><li>Late majority</li><li>Laggards</li></ul>
     </div>
-</section>
-        <!--==================== SKILLS ====================-->
-            <section class="skills section" id="skills">
-                <h2 class="section__title">Skills</h2>
-                <span class="section__subtitle">My technical level</span>
+  </div>
 
-                <div class="skills__container container grid">
-                    <div>
-                         <!--==================== SKILL-1 ====================-->
-                        <div class="skills__content skills__open">
-                            <div class="skills__header">
-                                <i class="uil uil-analytics skills__icon"></i>
-                               <div>
-                                   <h1 class="skills__title">Data Scientist</h1>
-                                   <span class="skills__subtitle">More than 2 years</span>
-                               </div>
+  <section id="offer" class="offer" aria-labelledby="offer-h">
+    <div class="ticks" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 id="offer-h">What I do for you</h2>
+      <div id="services">
+<article class="service"><h3>Find the way into a market that isn’t waiting for you</h3><p class="for">For a company with a physical product that works: a material, a machine, a food, a source of energy. It is better than what people buy today, and they still buy the old one.</p><ul class="asks"><li><h4>Who buys first?</h4><p>I look for the small group that has the problem badly enough to accept something new, and I find out what they pay for today.</p><p class="uses"><span class="sr">Draws on: </span><b>Radio</b><span class='sr'>, </span><b>Data</b><span class='sr'>, </span><b>Four countries</b></p></li><li><h4>What stops the others?</h4><p>It can be the price, a rule, a missing part, a habit, or a buyer who won’t go first. I name the one that counts and show the numbers behind it.</p><p class="uses"><span class="sr">Draws on: </span><b>Case studies</b><span class='sr'>, </span><b>Carbon</b><span class='sr'>, </span><b>Machine vision</b></p></li><li><h4>What would move them?</h4><p>The proof they need, the words they understand, and the order in which to do things. You get it in writing, with every source.</p><p class="uses"><span class="sr">Draws on: </span><b>Writing</b><span class='sr'>, </span><b>Hackathons</b><span class='sr'>, </span><b>Case studies</b></p></li></ul></article>
+      </div>
+    </div>
+  </section>
 
-                               <i class="uil uil-angle-down skills__arrow"></i>
-                            </div>
-                            <div class="skills__list grid">
-                                <div class="skills__data">
-                                    <div class="skills__titles">
-                                        <h3 class="skills__name">Python</h3>
-                                        <span class="skills__number">60%</span>
-                                    </div>
-                                    <div class="skills__bar">
-                                        <span class="skills__percentage skills__python"></span>
-                                    </div>
-                                </div>
-                               <div class="skills__data">
-                                   <div class="skills__titles">
-                                       <h3 class="skills__name">Power BI</h3>
-                                       <span class="skills__number">70%</span>
-                                   </div>
-                                   <div class="skills__bar">
-                                       <span class="skills__percentage skills__tab"></span>
-                                   </div>
-                               </div>
-                               <div class="skills__data">
-                                   <div class="skills__titles">
-                                       <h3 class="skills__name">SQL</h3>
-                                       <span class="skills__number">50%</span>
-                                   </div>
-                                   <div class="skills__bar">
-                                       <span class="skills__percentage skills__sql"></span>
-                                   </div>
-                               </div>
-                            </div>
-                        </div>
-                         <!--==================== SKILLS 2 ====================-->
-                        <div class="skills__content skills__close">
-                            <div class="skills__header">
-                                <i class="uil uil-money-bill skills__icon"></i>
-                               <div>
-                                   <h1 class="skills__title">Content Writer</h1>
-                                   <span class="skills__subtitle">More than 3 years</span>
-                               </div>
+  <!-- CASE STUDIES, ready but hidden. When the first one is public: fill in the row, copy it for the next one, and delete the word "hidden" below. -->
+  <section id="case-studies" class="proof" hidden aria-labelledby="case-h">
+    <div class="wrap">
+      <h2 id="case-h">Case studies</h2>
+      <p class="intro">My own analyses, from public sources. The companies did not order or pay for them.</p>
+      <ul class="rows">
+        <li><a href="#"><span class="year">Year</span><strong>Name of the product</strong><span class="what">The question, in one or two sentences.</span><span class="go">Read the case</span></a></li>
+      </ul>
+    </div>
+  </section>
 
-                               <i class="uil uil-angle-down skills__arrow"></i>
-                            </div>
-                            <div class="skills__list grid">
-                                <div class="skills__data">
-                                    <div class="skills__titles">
-                                        <h3 class="skills__name">SEO Content</h3>
-                                        <span class="skills__number">80%</span>
-                                    </div>
-                                    <div class="skills__bar">
-                                        <span class="skills__percentage skills__bank"></span>
-                                    </div>
-                               </div>
-                               <div class="skills__data">
-                                   <div class="skills__titles">
-                                       <h3 class="skills__name">Designing</h3>
-                                       <span class="skills__number">80%</span>
-                                   </div>
-                                   <div class="skills__bar">
-                                       <span class="skills__percentage skills__counter"></span>
-                                   </div>
-                               </div>
-                               <div class="skills__data">
-                                    <div class="skills__titles">
-                                      <h3 class="skills__name">Copywriting</h3>
-                                      <span class="skills__number">70%</span>
-                                    </div>
-                                    <div class="skills__bar">
-                                       <span class="skills__percentage skills__google"></span>
-                                    </div>
-                                </div>
-                                <div class="skills__data">
-                                   <div class="skills__titles">
-                                       <h3 class="skills__name">Technical Writing</h3>
-                                       <span class="skills__number">90%</span>
-                                   </div>
-                                   <div class="skills__bar">
-                                       <span class="skills__percentage skills__office"></span>
-                                   </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+  <section id="proof" class="proof" aria-labelledby="proof-h">
+    <div class="wrap">
+      <h2 id="proof-h">Things you can open and check</h2>
+      <ul class="rows">
+        <li><a href="https://themuse.ca/the-breezeway-blues-from-party-central-to-comedy-of-errors/"><span class="year">2023</span><strong>The campus bar nobody went to</strong><span class="what">A bar at Memorial University reopened and stayed quiet. I asked the host and the bartenders why, and wrote it up for the student paper, The Muse.</span><span class="go">Read the article</span></a></li>
+        <li><a href="https://github.com/MajorMask/Junction"><span class="year">2025</span><strong>Which food runs out next</strong><span class="what">At the Junction hackathon our team worked on a challenge from the food wholesaler Valio Aimo: forecast what will be missing from a delivery, and what could replace it.</span><span class="go">See the code</span></a></li>
+        <li><a href="https://github.com/MajorMask/hoitovirta"><span class="year">2026</span><strong>The wait before a diagnosis</strong><span class="what">Hoitovirta, a prototype for Junction 2026. Every suspected cancer gets a named nurse and a running clock. The patients are invented, the sources for the numbers are listed.</span><span class="go">See the prototype</span></a></li>
+        <li><a href="https://github.com/MajorMask/Aegean"><span class="year">2025</span><strong>A boat that steers itself</strong><span class="what">A summer school in marine robotics on Syros, Greece. I worked on the camera system that finds the way and avoids obstacles.</span><span class="go">See the code</span></a></li>
+        <li><a href="https://happenings.lpu.in/lpu-hosts-indias-largest-hackathon/"><span class="year">2022</span><strong>A night at Tech-a-Thon</strong><span class="what">What 24 hours of building taught me. Lesson two was to promise less and deliver more.</span><span class="go">Read the article</span></a></li>
+      </ul>
+    </div>
+  </section>
 
-                    <div>
-                        <!--==================== SKILLS 3 ====================-->
-                        <div class="skills__content skills__close">
-                            <div class="skills__header">
-                               <i class="uil uil-brackets-curly skills__icon"></i>
-                               <div>
-                                   <h1 class="skills__title">Marketer</h1>
-                                   <span class="skills__subtitle">More than 3 years</span>
-                               </div>
+  <section class="voices" aria-labelledby="voices-h">
+    <div class="wrap">
+      <h2 id="voices-h">What people say who have seen me work</h2>
+      <figure class="lead">
+        <blockquote>“… Very curious and always up-to-date on current events, Manan often brought ideas and events to the News Department ahead of anyone else.”</blockquote>
+        <figcaption><b>Colleen Power</b>, News Reporter, CBC, about my time at CHMR-FM radio</figcaption>
+      </figure>
+      <figure>
+        <blockquote>“Manan exhibited exceptional skills and a keen intellect in the domain of machine learning and software development. Their contributions were instrumental in our research endeavors …”</blockquote>
+        <figcaption><b>Dr. Matthew Hamilton</b>, Assistant Professor, Dept. of CSE, Memorial University</figcaption>
+      </figure>
+      <figure>
+        <blockquote>“… Their ability to think critically, collaborate effectively within a team, and persevere through complex problem-solving scenarios was evident throughout the competition.”</blockquote>
+        <figcaption><b>Dr. Kanishka Jha</b>, Asst. Director, Lovely Professional University, about the Punjab Government Hackathon</figcaption>
+      </figure>
+    </div>
+  </section>
 
-                               <i class="uil uil-angle-down skills__arrow"></i>
-                            </div>
-                            <div class="skills__list grid">
-                                <div class="skills__data">
-                                    <div class="skills__titles">
-                                        <h3 class="skills__name">Social Media Marketing</h3>
-                                        <span class="skills__number">90%</span>
-                                    </div>
-                                    <div class="skills__bar">
-                                        <span class="skills__percentage skills__html"></span>
-                                    </div>
-                                </div>
-                               <div class="skills__data">
-                                   <div class="skills__titles">
-                                       <h3 class="skills__name">Canva and Designing</h3>
-                                       <span class="skills__number">80%</span>
-                                   </div>
-                                   <div class="skills__bar">
-                                       <span class="skills__percentage skills__css"></span>
-                                   </div>
-                               </div>
-                               <div class="skills__data">
-                                   <div class="skills__titles">
-                                       <h3 class="skills__name">Video Editing</h3>
-                                       <span class="skills__number">60%</span>
-                                   </div>
-                                   <div class="skills__bar">
-                                       <span class="skills__percentage skills__js"></span>
-                                   </div>
-                               </div>
-                               <div class="skills__data">
-                                   <div class="skills__titles">
-                                       <h3 class="skills__name">Blog Writing</h3>
-                                       <span class="skills__number">70%</span>
-                                   </div>
-                                   <div class="skills__bar">
-                                       <span class="skills__percentage skills__wordpress"></span>
-                                   </div>
-                               </div>
-                           </div>
-                       </div>
-                    </div>
-                </div>
-            </section>
-
-              <!--==================== QUALIFICATION ====================-->
-        <section class="qualification__section">
-            <h2 class="section__title">Qualification</h2>
-            <span class="section__subtitle">My personal journey</span>
-
-            <div class="qualification__container container">
-                <div class="qualification__tabs">
-                    <div class="qualification__button button--flex qualification__active" data-target='#education'>
-                        <i class="uil uil-graduation-cap qualification__icon"></i>
-                        Education
-                    </div>
-
-                    <div class="qualification__button button--flex" data-target="#work">
-                        <i class="uil uil-briefcase-alt qualification__icon"></i>
-                        Work
-                    </div>
-                </div>
-
-                <div class="qualification__sections">
-            <!--==================== QUALIFICATION CONTENT 1 ====================-->
-            <div class="qualification__content qualification__active" data-content id="education">
-
-                <!--==================== QUALIFICATION 0 ====================--> 
-
-            <div class="qualification__data">
-                <div></div>
-                <div>
-                   <span class="qualification__rounder"></span>
-                   <span class="qualification__line"></span>
-                </div>
-
-                <div>
-                    <h3 class="qualification__title">Masters in Data Science & Entrepreneurship</h3>
-                    <span class="qualification__subtitle">Aalto University, Finland</span>
-                    <div class="qualification__calendar">
-                       <i class="uil uil-calendar-alt"></i>
-                       2024 - 2026
-                    </div>
-                </div>
-            </div> 
-             <!--==================== QUALIFICATION 1 ====================--> 
-             <div class="qualification__data">
-                 <div>
-                     <h3 class="qualification__title">Exchange Semester, Machine Learning </h3>
-                     <span class="qualification__subtitle">Memorial University of Newfoundland, Canada</span>
-                     <div class="qualification__calendar">
-                        <i class="uil uil-calendar-alt"></i>
-                        2023 - 2024
-                     </div>
-                 </div>
-
-                 <div>
-                     <span class="qualification__rounder"></span>
-                     <span class="qualification__line"></span>
-                 </div>
-             </div>
-             
-             <!--==================== QUALIFICATION 2 ====================--> 
-             <div class="qualification__data">
-                <div></div>
-                <div>
-                   <span class="qualification__rounder"></span>
-                   <span class="qualification__line"></span>
-                </div>
-
-                <div>
-                    <h3 class="qualification__title">Bachelors' in Technology, Computer Science</h3>
-                    <span class="qualification__subtitle">Lovely Professional University</span>
-                    <div class="qualification__calendar">
-                       <i class="uil uil-calendar-alt"></i>
-                       2020 - 2024
-                    </div>
-                </div>
-            </div> 
-
-            <!--==================== QUALIFICATION 3 ====================--> 
-            <div class="qualification__data">
-                <div>
-                    <h3 class="qualification__title">Crash Course on Python Certification</h3>
-                    <span class="qualification__subtitle">Google | Coursera - Online</span>
-                    <div class="qualification__calendar">
-                       <i class="uil uil-calendar-alt"></i>
-                       2021
-                    </div>
-                </div>
-
-                <div>
-                    <span class="qualification__rounder"></span>
-                    <span class="qualification__line"></span>
-                </div>
-            </div> 
-
-            <!--==================== QUALIFICATION 4 ====================--> 
-            <div class="qualification__data">
-                <div></div>
-                <div>
-                    <span class="qualification__rounder"></span>
-                   <!-- <span class="qualification__line"></span> -->
-                </div>
-
-                <div>
-                    <h3 class="qualification__title">High School</h3>
-                    <span class="qualification__subtitle">Lord Mahavira Academy</span>
-                    <div class="qualification__calendar">
-                       <i class="uil uil-calendar-alt"></i>
-                       2018 - 2020
-                    </div>
-                </div>
-
-                
-            </div>
-            </div>
-            
-            <!--==================== QUALIFICATION CONTENT 2 ====================-->
-            <div class="qualification__content" data-content id="work">
-<!--==================== QUALIFICATION 0 ====================-->
-<div class="qualification__data">
-    <div></div>
-    
-    <div>
-       <span class="qualification__rounder"></span>
-       <span class="qualification__line"></span>
-   </div>
-   <div>
-       <h3 class="qualification__title">Computer Vision Algorithm Engineer</h3>
-       <span class="qualification__subtitle">ELTE-Soft</span>
-       <div class="qualification__calendar">
-          <i class="uil uil-calendar-alt"></i>
-          April 2025 - June 2025
-       </div>
-   </div>
-
-
-</div>
-
-<!--==================== QUALIFICATION 1 ====================-->
-<div class="qualification__data">
-   <div>
-       <h3 class="qualification__title">Associate Researcher (Demonstrator)</h3>
-       <span class="qualification__subtitle">EIT Digital</span>
-       <div class="qualification__calendar">
-          <i class="uil uil-calendar-alt"></i>
-          February 2025 - June 2025
-       </div>
-   </div>
-
-   <div>
-       <span class="qualification__rounder"></span>
-       <span class="qualification__line"></span>
-   </div>
-</div>
-
-<!--==================== QUALIFICATION 2 ====================-->
-<div class="qualification__data">
-     <div></div>
-    
-    <div>
-       <span class="qualification__rounder"></span>
-       <span class="qualification__line"></span>
-   </div>
-   <div>
-       <h3 class="qualification__title">Computer Vision Research Engineer</h3>
-       <span class="qualification__subtitle">LOT-ART</span>
-       <div class="qualification__calendar">
-          <i class="uil uil-calendar-alt"></i>
-          February 2025 - June 2025
-       </div>
-   </div>
-</div>
-                <!--==================== QUALIFICATION 1 ====================--> 
-                <div class="qualification__data">
-                    <div>
-                        <h3 class="qualification__title">MLOps Engineer</h3>
-                        <span class="qualification__subtitle">MUN</span>
-                        <div class="qualification__calendar">
-                           <i class="uil uil-calendar-alt"></i>
-                           September 2023 - December 2023
-                        </div>
-                    </div>
-   
-                    <div>
-                        <span class="qualification__rounder"></span>
-                        <span class="qualification__line"></span>
-                    </div>
-                </div>
-                
-                <!--==================== QUALIFICATION 2 ====================--> 
-                <div class="qualification__data">
-                   <div></div>
-                   <div>
-                      <span class="qualification__rounder"></span>
-                      <span class="qualification__line"></span>
-                   </div>
-   
-                   <div>
-                       <h3 class="qualification__title">Data Scientist</h3>
-                       <span class="qualification__subtitle">Vertocity</span>
-                       <div class="qualification__calendar">
-                          <i class="uil uil-calendar-alt"></i>
-                          June 2022 - September 2023
-                       </div>
-                   </div>
-               </div> 
-   
-               <!--==================== QUALIFICATION 3 ====================--> 
-               <div class="qualification__data">
-                   <div>
-                       <h3 class="qualification__title">Data Engineer</h3>
-                       <span class="qualification__subtitle">LPU</span>
-                       <div class="qualification__calendar">
-                          <i class="uil uil-calendar-alt"></i>
-                          April 2023 - May 2023 
-                       </div>
-                   </div>
-   
-                   <div>
-                       <span class="qualification__rounder"></span>
-                       <!-- <span class="qualification__line"></span> -->
-                   </div>
-               </div> 
-          
-               </div> 
-             
-               </div>
-            </div>
-        </section>
-      
-        <!--==================== SERVICES ====================-->
-        <section class="services section" id="services">
-            <h2 class="section__title">Roles</h2>
-            <span class="section__subtitle">looking for</span>
-
-            <div class="services__container container grid">
-        <!--==================== SERVICES 1 ====================-->  
-        <div class="services__content">
-            <div>
-                <i class="uil uil-analytics skills__icon"></i>
-                <h3 class="services__title">Data Scientist<br></h3>
-            </div>
-            <span class="button button--flex button--small button--link services__button">
-                View more
-                <i class="uil uil-arrow-right button__icon"></i>
-            </span>
-
-            <div class="services__modal">
-                <div class="services__modal-content">
-                    <h4 class="services__modal-title">Data Scientist <br></h4>
-                    <i class="uil uil-times services__modal-close"></i>
-
-                    <ul class="services__modal-services grid">
-                        <li class="services__modal-service">
-                            <i class="uil uil-check-circle services__modal-icon"></i>
-                            <p>I analize data systems.</p>
-                        </li>
-
-                        <li class="services__modal-service">
-                            <i class="uil uil-check-circle services__modal-icon"></i>
-                            <p>Automating information retrieval.</p>
-                        </li>
-
-                        <li class="services__modal-service">
-                            <i class="uil uil-check-circle services__modal-icon"></i>
-                            <p>Systematically applying statistical and logical techniques.</p>
-                        </li>
-
-                        <li class="services__modal-service">
-                            <i class="uil uil-check-circle services__modal-icon"></i>
-                            <p>Visualizing graphs, charts and preparing reports and dashboards.</p>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>  
-        
-        <!--==================== SERVICES 2 ====================--> 
-        <div class="services__content">
-            <div>
-                <i class="uil uil-money-bill skills__icon"></i>
-                <h3 class="services__title">Content Writer<br> </h3>
-            </div>
-            <span class="button button--flex button--small button--link services__button">
-                View more
-                <i class="uil uil-arrow-right button__icon"></i>
-            </span>
-
-            <div class="services__modal">
-                <div class="services__modal-content">
-                    <h4 class="services__modal-title">Content Writer<br></h4>
-                    <i class="uil uil-times services__modal-close"></i>
-
-                    <ul class="services__modal-services grid">
-                        <li class="services__modal-service">
-                            <i class="uil uil-check-circle services__modal-icon"></i>
-                            <p>Assiting both personal and commercial clients with financial questions and needs.</p>
-                        </li>
-
-                        <li class="services__modal-service">
-                            <i class="uil uil-check-circle services__modal-icon"></i>
-                            <p>Maintain customer acoounts and help resolve disputes.</p>
-                        </li>
-
-                        <li class="services__modal-service">
-                            <i class="uil uil-check-circle services__modal-icon"></i>
-                            <p>Refer customers to loan officers or other financial specialist.</p>
-                        </li>
-
-                        <li class="services__modal-service">
-                            <i class="uil uil-check-circle services__modal-icon"></i>
-                            <p>Systematically applying statistical and logical techniques.</p>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>  
-       
-        <!--==================== SERVICES 3 ====================-->
-        <div class="services__content">
-            <div>
-                <i class="uil uil-arrow services__icon"></i>
-                <h3 class="services__title">Marketer<br></h3>
-            </div>
-            <span class="button button--flex button--small button--link services__button">
-                View more
-                <i class="uil uil-arrow-right button__icon"></i>
-            </span>
-
-            <div class="services__modal">
-                <div class="services__modal-content">
-                    <h4 class="services__modal-title">Marketing<br></h4>
-                    <i class="uil uil-times services__modal-close"></i>
-
-                    <ul class="services__modal-services grid">
-                        <li class="services__modal-service">
-                            <i class="uil uil-check-circle services__modal-icon"></i>
-                            <p>I develop the user interface.</p>
-                        </li>
-
-                        <li class="services__modal-service">
-                            <i class="uil uil-check-circle services__modal-icon"></i>
-                            <p>Webpage development.</p>
-                        </li>
-
-                        <li class="services__modal-service">
-                            <i class="uil uil-check-circle services__modal-icon"></i>
-                            <p>I create Ux element interactions.</p>
-                        </li>
-
-                        <li class="services__modal-service">
-                            <i class="uil uil-check-circle services__modal-icon"></i>
-                            <p>Well trained in WordPress.</p>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div> 
-  
-       
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="ask">
+        <h2 id="contact-h">Tell me what isn’t selling.</h2>
+        <p class="say">Three lines are enough: what it is, who you think should buy it, and what they said when they didn’t.</p>
+        <p><a class="mail" href="mailto:mananaggarwal457@gmail.com?subject=A%20product%20that%20should%20sell%20better">mananaggarwal457<wbr>@gmail.com</a></p>
+      </div>
+      <div class="me">
+        <img src="assets/img/manan-aggarwal.webp" width="592" height="592" loading="lazy" alt="Manan Aggarwal in a light grey jacket and a dark red tie, as host of a university event.">
+        <div>
+          <p>I’m Manan. I grew up in a small city in India and I live in Helsinki. I studied computer science in Punjab, with an exchange in Newfoundland, and then Data Science and Entrepreneurship at Aalto University.</p>
+          <p>This practice is new. On the curve above I stand at the far left myself, and you would be one of my first five pegs. You talk to me and nobody else, and I’ll say so when I can’t help.</p>
         </div>
-        </section>
-        <!--==================== PORTFOLIO ====================-->
-        <section class="portfolio section" id="portfolio">
-
-            <h2 class="section__title">Portfolio</h2>
-            <span class="section__subtitle">Most recent works</span>
-
-            <div class="portfolio__container container swiper-container">
-                <div class="swiper-wrapper">
-        <!--==================== PORTFOLIO 1 ====================-->
-        
-            <div class="portfolio__content grid swiper-slide">
-                <img src="./packages/images/portfolio1.jpg" alt="" class="portfolio__img">
-
-                <div class="portfolio_">
-                    <h3 class="portfolio__title">Blog Website</h3>
-                    <p class="portfolio__description">Blog website adaptable to all devices, 
-                        with ui components and animated interactions.</p>
-                    <a href="#" class="button button--flex button--small portfolio__button">
-                        Demo
-                        <i class="uil uil-arrow-right button__icon"></i>
-                    </a>
-                </div>
-            </div>
-
-            <!--==================== PORTFOLIO 2 ====================-->
-        
-            <!-- add arrows-->
-            <div class="swiper-button-next">
-                <i class="uil uil-angle-right-b swiper-portfolio-icon"></i>
-            </div>
-
-            <div class="swiper-button-prev">
-                <i class="uil uil-angle-left-b swiper-portfolio-icon"></i>
-            </div>
-
-            <!-- Add Pagination -->
-            <div class="swiper-pagination"></div>
-            
-        
-        </div>
-
-        </section>
-
-        <!--==================== PROJECT IN MIND ====================-->
-        <section class="project section">
-
-            <div class="project__bg">
-                <div class="project__container container grid">
-                    <div class="project__data">
-                        <h2 class="project__title">You have an exciting collaboration opportunity for me?</h2>
-                        <p class="project__description">Let's talk.</p>
-                        <a href="#contact" class="button button--flex button--white">Contact me
-                            <i class="uil uil-message project__icon button__icon"></i>
-                        </a>
-
-<script id="luma-checkout" src="https://embed.lu.ma/checkout-button.js"></script>
-                    </div>
-                    <!-- <img src="assets/img/project.png" alt="" class="project__img"> -->
-                </div>
-            </div>
-
-        </section>
-
-        <!--==================== TESTIMONIAL ====================-->
-        <section class="testimonial section">
-
-            <h2 class="section__title">Testimonials</h2>
-            <span class="section__subtitle">My previous employers saying</span>
-
-            <div class="testimonial__container container swiper-container">
-                <div class="swiper-wrapper">
-                <!--==================== TESTIMONIAL 1 ====================-->
-                    <div class="testimonial__content swiper-slide">
-                        <div class="testimonial__data">
-                            <div class="testimonial__header">
-                                <img src="./packages/images/Matthew.PNG" alt="" class="testimonial__img">
-                                
-                                <div>
-                                    <h3 class="testimonial__name">Dr. Matthew </h3>
-                                    <span class="testimonial__client">Assistant Professor
-                                        Dept. of CSE, Memorial University</span>
-                                </div>
-                            </div>
-                            <div>
-                                <i class="uil uil-star testimonial__icon-star"></i>
-                                <i class="uil uil-star testimonial__icon-star"></i>
-                                <i class="uil uil-star testimonial__icon-star"></i>
-                                <i class="uil uil-star testimonial__icon-star"></i>
-                                <i class="uil uil-star testimonial__icon-star"></i>
-                            </div>
-                        </div>
-
-                        <p class="testimonial__description">Manan exhibited exceptional skills and a keen intellect in the domain of machine learning and software
-                            development. Their contributions were instrumental in our research endeavors, notably in the development of reusable libraries, APIs, and
-                            the successful integration of MLflow and DVC into our systems.
-                        </p>
-                    </div>
-                    <!--==================== TESTIMONIAL 2 ====================-->
-                    <div class="testimonial__content swiper-slide">
-                        <div class="testimonial__data">
-                            <div class="testimonial__header">
-                                <img src="./packages/images/Colleen.PNG" alt="" class="testimonial__img">
-                                
-                                <div>
-                                    <h3 class="testimonial__name">Colleen Power</h3>
-                                    <span class="testimonial__client">News Reporter, CBC</span>
-                                </div>
-                            </div>
-                            <div>
-                                <i class="uil uil-star testimonial__icon-star"></i>
-                                <i class="uil uil-star testimonial__icon-star"></i>
-                                <i class="uil uil-star testimonial__icon-star"></i>
-                                <i class="uil uil-star testimonial__icon-star"></i>
-                                <i class="uil uil-star testimonial__icon-star"></i>
-                            </div>
-                        </div>
-
-                        <p class="testimonial__description">Manan has been a reliable volunteer in the CHMR-FM Memorial University Radio
-                            News Department during the Fall 2023 semester. He has worked as a researcher,
-                            reporter, and as co-host of the CHMR News Department hour-long program, Campus
-                            Connect. Very curious and always up-to-date on current events, Manan often brought
-                            ideas and events to the News Department ahead of anyone else.
-                        </p>
-                    </div>
-                    <!--==================== TESTIMONIAL 3 ====================-->
-                    <div class="testimonial__content swiper-slide">
-                        <div class="testimonial__data">
-                            <div class="testimonial__header">
-                                <img src="./packages/images/Kanishka.PNG" alt="" class="testimonial__img">
-                                
-                                <div>
-                                    <h3 class="testimonial__name">Dr. Kanishka Jha </h3>
-                                    <span class="testimonial__client">
-                                        Asst. Director, Lovely Professional University</span>
-                                </div>
-                            </div>
-                            <div>
-                                <i class="uil uil-star testimonial__icon-star"></i>
-                                <i class="uil uil-star testimonial__icon-star"></i>
-                                <i class="uil uil-star testimonial__icon-star"></i>
-                                <i class="uil uil-star testimonial__icon-star"></i>
-                                <i class="uil uil-star testimonial__icon-star"></i>
-                            </div>
-                        </div>
-    
-                        <p class="testimonial__description">I have had the privilege of mentoring and working closely with Manan Aggarwal during their participation in the Punjab Government Hackathon, and I am confident in their exceptional abilities, dedication, and potential to contribute significantly to this esteemed program. 
-                            During the hackathon, Manan Aggarwal showcased remarkable leadership, problem-solving skills, and a deep commitment to addressing pressing challenges through innovative solutions. 
-                            Their ability to think critically, collaborate effectively within a team, and persevere through complex problem-solving scenarios was evident throughout the competition.
-                        </p>
-                    </div>
-
-                </div>
-                <!--Add pagination-->
-                <div class="swiper-pagination swiper-pagination-testimonial"></div>
-            </div>
-            </section>
-
-        <!--==================== CONTACT ME ====================-->
-        <section class="contact section" id="contact">
-            <h2 class="section__title">Contact me</h2>
-            <span class="section__subtitle">Get in touch</span>
-
-            <div class="contact__container container grid">
-                <div>
-                    <div class="contact__information">
-                        <i class="uil uil-phone-alt contact__icon"></i>
-                    </div>
-
-                    <div class="contact__information">
-                        <i class="uil uil-envelope contact__icon"></i>
-
-                        <div>
-                            <h3 class="contact__title">E-mail</h3>
-                            <span class="contatc__subtitle">mananaggarwal457@gmail.com</span>
-                        </div>
-                    </div>
-
-                    <div class="contact__information">
-                        <i class="uil uil-map-marker contact__icon"></i>
-                    </div>
-                </div>
-
-                <form action="" class="contact__form grid">
-                    <div class="contact__inputs grid">
-                        <div class="contact__content">
-                            <label for="" class="contact__label">Name</label>
-                            <input type="text" class="contact__input">
-                        </div>
-
-                        <div class="contact__content">
-                            <label for="" class="contact__label">E-mail</label>
-                            <input type="email" class="contact__input">
-                        </div>
-                    </div>
-
-                    <div class="contact__content">
-                        <label for="" class="contact__label">Subject</label>
-                        <input type="text" class="contact__input">
-                    </div>
-
-                    <div class="contact__content">
-                        <label for="" class="contact__label">Description</label>
-                        <textarea name="" id="" cols="0" rows="7" class="contact__input"></textarea>
-                    </div>
-
-                    <div>
-                        <a href="#" class="button button--flex">
-                            Send message
-                            <i class="uil uil-message button__icon"></i>
-                        </a>
-                    </div>
-                </form>
-            </div>
-
-        </section>
-    </main>
-
-    <!--==================== FOOTER ====================-->
-    <footer class="footer">
-
-        <div class="footer__bg">
-            <div class="footer__container container grid">
-                <div>
-                    <h1 class="footer__title">Manan Aggarwal</h1>
-                    <span class="footer__subtitle">Data Scientist</span>
-                </div>
-
-                <ul class="footer__links">
-                    <li>
-                        <a href="https://github.com/MajorMask" target="_blank" id="runaway-portfolio-btn" class="runaway-portfolio-btn">
-  Portfolio
-</a>
-                    </li>
-                    <li>
-                        <a href="#contact" class="footer__link">Contact</a>
-                    </li>
-                </ul>
-
-            </div>
-            <p class="footer__copy">&#169; MajorMask. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <!--==================== SCROLL TOP ====================-->
-    <a href="#" class="scrollup" id="scroll-up">
-        <i class="uil uil-arrow-up scrollup__icon"></i>
-    </a>
-    
-<!-- Runaway Portfolio Button -->
-
-<script src="./packages/js/runaway-portfolio.js"></script>
-    <!--==================== SWIPER JS ====================-->
-    <script src="./packages/js/swiper-bundle.min.js"></script>
-
-    <!--==================== MAIN JS ====================-->
-    <script src="./packages/js/main.js"></script>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><a href="https://www.linkedin.com/in/manan-agg/">LinkedIn</a> <a href="https://www.instagram.com/sustenance.man/">Instagram</a> <a href="https://github.com/MajorMask">GitHub</a></p>
+    <p>The five groups of buyers and their sizes come from Everett M. Rogers, <cite>Diffusion of Innovations</cite> (1962). The chasm comes from Geoffrey A. Moore, <cite>Crossing the Chasm</cite> (1991).</p>
+    <p>This page sets no cookies and counts no visitors.</p>
+  </div>
+</footer>
 </body>
-
 </html>
