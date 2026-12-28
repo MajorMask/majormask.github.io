@@ -338,4 +338,4 @@ html:not(.live) .panel:not(.hero) { display: grid; gap: .5rem 3rem; padding-bloc
 @media (max-width: 46rem) { .live .hero { top: 9.8rem; } }
 @media (max-width: 23.9rem) { .bar nav { font-size: .88em; gap: .3rem; } .bar nav a { white-space: nowrap; } }
 @media (max-width: 21rem) { .bar nav { font-size: .8em; } .live .hero h1 { font-size: 1.9rem; } }
-@media (max-height: 30rem) and (min-width: 46.01rem) and (max-width: 62rem) { .live .bar .name { display: none; } .live .bar { gap: .25rem 1rem; padding-block: .8rem; font-size: 1rem; } .live .bar nav { gap: .9rem; } }
+@media (max-height: 30rem) and (min-width: 46.01rem) and (max-width: 62rem) { .live .bar .name { display: none; } .live .bar { gap: .25rem 1rem; padding-block: .8rem; font-size: .92rem; flex-wrap: nowrap; } .live .bar nav { gap: .9rem; } }
