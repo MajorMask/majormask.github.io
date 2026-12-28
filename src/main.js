@@ -1,19 +1,21 @@
 import { start } from './journey.js';
+import { effects } from './effects.js';
 
 const root = document.documentElement;
 const journey = document.querySelector('.journey');
 const stage = document.querySelector('.stage');
 const panels = [...document.querySelectorAll('.panel')];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const simple = root.classList.contains('simple');
 
 async function run() {
-  if (calm.matches) return;
+  if (calm.matches || simple || !journey) return;
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
   const probe = document.createElement('canvas').getContext('webgl2');
   if (!probe) return;
   probe.getExtension('WEBGL_lose_context')?.loseContext();
-  try { await Promise.all([document.fonts.load('600 40px Besley'), document.fonts.load('600 20px "Anek Latin"')]); } catch {}
+  try { await Promise.all([document.fonts.load('600 40px "Radio Canada Big"')]); } catch {}
 
   root.classList.add('live');
   stage.prepend(canvas);
@@ -21,8 +23,8 @@ async function run() {
   try { world = start(canvas, stage, panels, document.querySelector('.tags')); } catch (e) { root.classList.remove('live'); canvas.remove(); return; }
 
   const n = panels.length;
-  let goal = 0, now = -1, frame = 0, before = 0, seen = true, active = -2;
-  const read = () => { const r = journey.getBoundingClientRect(); goal = Math.min(1, Math.max(0, -r.top / (r.height - stage.clientHeight))) * (n - 1); };
+  let goal = 0, now = -1, frame = 0, before = 0, seen = true, active = -2, hand = 0, reach = 0;
+  const read = () => { const r = journey.getBoundingClientRect(); const way = r.height - stage.clientHeight; goal = way > 0 ? Math.min(1, Math.max(0, -r.top / way)) * (n - 1) : 0; };
   // text rests while its picture rests and is away while things move past it
   const show = (u) => {
     const near = Math.round(u), off = u - near, late = panels[near].classList.contains('late') ? 0.2 : 0.38;
@@ -35,12 +37,15 @@ async function run() {
     frame = 0; before = time;
     now += (goal - now) * (1 - Math.exp(-passed * 10));   // same feel at 60 and 120 pictures a second
     if (Math.abs(goal - now) < 0.0008) now = goal;
-    world.draw(now); show(now);
-    if (now !== goal && seen) frame = requestAnimationFrame(tick); else before = 0;
+    hand += (reach - hand) * (1 - Math.exp(-passed * 7)); if (Math.abs(reach - hand) < 0.004) hand = reach;
+    world.draw(now, hand); show(now);
+    if ((now !== goal || hand !== reach) && seen) frame = requestAnimationFrame(tick); else before = 0;
   };
   const ask = () => { if (!frame && seen) frame = requestAnimationFrame(tick); };
 
   addEventListener('scroll', () => { root.classList.add('moved'); read(); ask(); }, { passive: true });
+  // the closed rule gives a little when the mouse comes near, like the real thing
+  if (matchMedia('(hover: hover)').matches) stage.addEventListener('pointermove', (e) => { if (now > 0.6) return; reach = Math.min(1, Math.max(0, e.clientX / stage.clientWidth * 1.4 - 0.4)); ask(); });
   new ResizeObserver(() => { world.size(); read(); now = goal; world.draw(now); show(now); }).observe(stage);
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { read(); ask(); } }).observe(stage);
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); root.classList.remove('live'); canvas.remove(); });
@@ -61,3 +66,5 @@ if (list && Array.isArray(window.SERVICES) && window.SERVICES.length) {
     s.questions.map((q) => `<li><h4>${esc(q.ask)}</h4><p>${esc(q.answer)}</p><p class="from">From the rule:</p><p class="uses">${q.leaves.map((l) => `<b>${esc(l)}</b>`).join('<span class="sr">, </span>')}</p></li>`).join('')
   }</ul></article>`).join('');
 }
+
+effects(calm.matches || simple);

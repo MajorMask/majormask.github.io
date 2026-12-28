@@ -8,8 +8,11 @@ Manan Aggarwal's website. Plain files, served by GitHub Pages: no build on the s
 | add or change a service | `data/services.js`: copy one block, change the words |
 | show the case studies | `index.html`: search for "CASE STUDIES" and follow the note there |
 | change other text | `index.html` |
+| add a job or project | `experience.html`: copy one `<li class="job">`, change the words. `data-kind` says under which buttons it shows |
+| change colours or the simple view | `assets/css/site.css`, top and bottom |
+| change the small effects | `src/effects.js`, then `build.sh` |
 | change the 3D scene | `src/journey.js`, then run `build.sh` (needs esbuild and three.js 0.187.0) |
 
 After a change in `data/services.js`, copy the same words into the section `id="services"` in `index.html`. Visitors without JavaScript read that copy.
 
-Licences: Besley and Anek Latin (SIL Open Font License), three.js (MIT), all in `licenses/`.
+Licences: Radio Canada Big (SIL Open Font License), three.js (MIT), all in `licenses/`.

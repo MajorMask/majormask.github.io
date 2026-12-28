@@ -5,7 +5,7 @@ import {
   SRGBColorSpace, Vector2, Vector3, PCFShadowMap, BufferAttribute,
 } from 'three';
 
-const SKY = '#C6D6DB', INK = '#35101A', YELLOW = '#F6C324', RED = '#C8202F', PINK = '#E8C9C2';
+const SKY = '#E1E7E5', INK = '#0E2A33', YELLOW = '#F5B71B', RED = '#D5402A', PALE = '#C3D8D6';
 const WORDS = ['Manan Aggarwal', 'Writing', 'Data', 'Radio', 'Hackathons', 'Machine vision', 'Carbon', 'Four countries', 'Case studies', ''];
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -35,7 +35,7 @@ export function start(canvas, stage, panels, tags) {
   scene.background = new Color(SKY);
   const cam = new PerspectiveCamera(26, 1, 1, 400);
 
-  scene.add(new HemisphereLight('#ffffff', '#b9a5a5', 2.0));
+  scene.add(new HemisphereLight('#ffffff', '#9fb0b2', 2.0));
   const sun = new DirectionalLight('#fff6e6', 2.5);
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(small ? 1024 : 2048);
@@ -73,7 +73,7 @@ export function start(canvas, stage, panels, tags) {
   scene.add(rule);
 
   /* ---------- the curve ---------- */
-  const front = mat('#4B1825', 0.95), top = mat('#7C3444', 0.95);
+  const front = mat('#14404C', 0.95), top = mat('#2B6976', 0.95);
   const slab = (a, b, shift) => {
     const s = new Shape(), n = 180;
     s.moveTo(a + shift, -60);
@@ -101,7 +101,7 @@ export function start(canvas, stage, panels, tags) {
   }
   const pegs = new InstancedMesh(peg, new MeshLambertMaterial(), spots.length);
   pegs.castShadow = true; pegs.frustumCulled = false;
-  const pale = new Color(PINK), won = new Color(YELLOW), tint = new Color(), dummy = new Object3D();
+  const pale = new Color(PALE), won = new Color(YELLOW), tint = new Color(), dummy = new Object3D();
   scene.add(pegs);
 
   /* ---------- the product ---------- */
@@ -174,23 +174,39 @@ export function start(canvas, stage, panels, tags) {
   // where the product stands at each panel
   const ride = panels.map((p, i) => i <= 10 ? LEFT - 12.4 : [LEFT - 9, LEFT - 4.4, LEFT - 0.8, LEFT + 3.4, -1.2, 17][i - 11]);
 
+  // the closed rule goes where the first text leaves room: beside it on a wide screen, between text and button on a phone
+  function fitHero() {
+    const box = stage.getBoundingClientRect(), hero = panels[0], r = document.createRange();
+    const area = (el) => { r.selectNodeContents(el); const q = r.getBoundingClientRect(); return { right: q.right - box.left, top: q.top - box.top, bottom: q.bottom - box.top }; };
+    const say = area(hero.querySelector('.say')), head = area(hero.querySelector('h1')), button = hero.querySelector('.button').getBoundingClientRect();
+    const bar = stage.querySelector('.bar').getBoundingClientRect().bottom - box.top, side = parseFloat(getComputedStyle(hero).insetInlineStart) || 20;
+    const free = narrow ? { l: side, r: W - side, t: say.bottom + 14, b: button.top - box.top - 14 }
+      : { l: Math.max(say.right, head.right) + W * 0.035, r: W - side * 0.8, t: bar + 8, b: H - 24 };
+    const wide = Math.max(90, Math.min(free.r - free.l, (free.b - free.t) * 1.45, Math.max(760, W * 0.38)));
+    const w = 4.1 * W / wide, high = wide / 1.8;
+    const cx = (free.l + free.r) / 2, cy = (free.t + free.b) / 2;
+    Object.assign(keys[0], { fit: true, w, sx: (cx + 0.09 * wide) / W, sy: (cy + 0.12 * high) / H });
+  }
+
   let W = 0, H = 0, narrow = false;
   function size() {
     W = stage.clientWidth; H = stage.clientHeight; narrow = W / H < 0.9; sky.y = narrow ? 66 : 34;
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.75 : 2));
     renderer.setSize(W, H, false);
     cam.aspect = W / H;
+    fitHero();
   }
 
   const mix = (k, a, b, t) => { const v = (o) => Array.isArray(o[k]) ? o[k][narrow ? 1 : 0] : o[k]; return lerp(v(a), v(b), t); };
 
-  function draw(u) {
-    const last = panels.length - 1; u = clamp(u, 0, last);
+  function draw(u, hand = 0) {
+    const last = panels.length - 1; u = clamp(u || 0, 0, last);
     const i = Math.min(last - 1, Math.floor(u)), f = smooth((u - i - 0.2) / 0.6), a = keys[i], b = keys[i + 1];
     const at = i + f;                                       // eased position, rests on every panel
     // a wide window shows more air, not a giant rule
     const wide = narrow ? clamp((W / H) / 0.46, 1, 1.5) : clamp((W / H) / 1.6, 0.8, 1.5);
-    const w = mix('w', a, b, f) * wide, az = mix('az', a, b, f) * Math.PI / 180, el = mix('el', a, b, f) * Math.PI / 180;
+    const wideOf = (o) => (Array.isArray(o.w) ? o.w[narrow ? 1 : 0] : o.w) * (o.fit ? 1 : wide);
+    const w = lerp(wideOf(a), wideOf(b), f), az = mix('az', a, b, f) * Math.PI / 180, el = mix('el', a, b, f) * Math.PI / 180;
     const x = mix('x', a, b, f), y = lerp(a.y + (a.high ? sky.y : 0), b.y + (b.high ? sky.y : 0), f), dist = w / cam.aspect / (2 * Math.tan(cam.fov * Math.PI / 360));
     cam.position.set(x + Math.sin(az) * Math.cos(el) * dist, y + Math.sin(el) * dist, RULE_Z + Math.cos(az) * Math.cos(el) * dist);
     cam.lookAt(x, y, RULE_Z);
@@ -198,7 +214,7 @@ export function start(canvas, stage, panels, tags) {
     cam.setViewOffset(W, H, (0.5 - mix('sx', a, b, f)) * W, (0.5 - mix('sy', a, b, f)) * H, W, H);
 
     const down = clamp((at - 13) / 1);
-    poseRule(clamp(Math.max(at, 0.17 * (1 - at)), 0, 9), down, 1 - smooth(at), at < 11.9 ? sky.y : narrow ? 25 : 15.5); // while out of sight it moves close
+    poseRule(clamp(Math.max(at, (0.17 + 0.13 * hand) * (1 - at)), 0, 9), down, 1 - smooth(at), at < 11.9 ? sky.y : narrow ? 25 : 15.5); // while out of sight it moves close
 
     // product: on the ground first, lifted when the rule slides under it, then along the upper edge
     const go = i === 13 ? smooth((f - 0.62) / 0.38) : f;     // it waits until the rule has arrived
@@ -231,8 +247,10 @@ export function start(canvas, stage, panels, tags) {
     if (see) [...tags.children].forEach((t, k) => {
       const [tx, ty] = names[k]; spot.set(tx, ty, DEEP / 2).project(cam);
       const px = (spot.x + 1) / 2 * W, py = (1 - spot.y) / 2 * H, pad = narrow ? 34 : 70;
+      const tight = narrow && W / w * GAP < 70;                // on a phone the gap is too narrow for its name
+      if (tight && k === 2) { t.style.opacity = 0; return; }
       t.style.opacity = px > pad && px < W - pad && py < H - 30 ? 1 : 0;
-      t.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) translateX(-50%)`;
+      t.style.transform = `translate(${(px - (tight && k === 1 ? 12 : 0)).toFixed(1)}px, ${py.toFixed(1)}px) translateX(-50%)`;
     });
   }
 
@@ -253,11 +271,11 @@ export function start(canvas, stage, panels, tags) {
         const x = x0 + step * k / 5, big = k % 5 === 0, half = false;
         q.fillRect(x - (big ? 1.4 : 0.8) * w / 2048, e, (big ? 2.8 : 1.6) * w / 2048, h * (big ? 0.2 : 0.11));
       }
-      q.textAlign = 'center'; q.textBaseline = 'alphabetic'; q.font = `600 ${h * 0.12}px "Anek Latin"`;
+      q.textAlign = 'center'; q.textBaseline = 'alphabetic'; q.font = `600 ${h * 0.12}px "Radio Canada Big"`;
       for (let k = 2; k < 20; k += 2) q.fillText(String(i * 20 + k), x0 + step * k, h * 0.35);
-      q.font = `600 ${h * 0.43}px Besley`;
+      q.font = `600 ${h * 0.43}px "Radio Canada Big"`;
       const room = w - x0 * 4.4, wide = q.measureText(WORDS[i]).width;
-      if (wide > room) q.font = `600 ${h * 0.43 * room / wide}px Besley`;
+      if (wide > room) q.font = `600 ${h * 0.43 * room / wide}px "Radio Canada Big"`;
       q.fillText(WORDS[i], w / 2, h * 0.81);
       q.restore();
     }
